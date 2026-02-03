@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment & Checkout - KELLASTECH</title>
+    <meta name="description" content="Secure payment processing for KELLASTECH programmes with multiple payment methods.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --text: #2D3142;
+            --success: #06D6A0;
+            --error: #E63946;
+            --gradient: linear-gradient(135deg, #004E89 0%, #1A659E 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Archivo', -apple-system, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .cta-btn:hover {
+            background: #E55A2B;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                gap: 1.5rem;
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 60px 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .page-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .payment-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Archivo', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            padding: 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary);
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .payment-method input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary);
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .method-label {
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .order-summary {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .summary-item.total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+            border: none;
+            padding-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-label {
+            color: #666;
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .discount-section {
+            background: rgba(6, 214, 160, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .discount-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .discount-input input {
+            flex: 1;
+            padding: 0.7rem;
+            border: 1px solid var(--success);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .discount-input button {
+            padding: 0.7rem 1.5rem;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .discount-input button:hover {
+            background: #05b381;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .security-badge svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn:hover {
+            background: #E55A2B;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .continue-shopping {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+        }
+
+        .continue-shopping:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 0.7rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            color: #999;
+        }
+
+        .footer-bottom p {
+            margin: 0.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+                margin-top: 2rem;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 40px 1.5rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">KELLASTECH</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/programmes.html">Programmes</a></li>
+                <li><a href="/pricing.html">Pricing</a></li>
+                <li><a href="/team.html">Team</a></li>
+                <li><a href="/payment.html">Payment</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/login.html" class="cta-btn">Login</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title">Secure Checkout</h1>
+            <p class="page-subtitle">Complete your enrolment in a few quick steps</p>
+
+            <div class="checkout-container">
+                <!-- Payment Form -->
+                <form class="payment-form" id="paymentForm">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Programme Selection -->
+                    <div class="form-section">
+                        <h3>Select Programme</h3>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label for="programme">Programme *</label>
+                                <select id="programme" name="programme" required onchange="updateTotal()">
+                                    <option value="">Choose a programme...</option>
+                                    <option value="python" data-price="3600">Python Programming - GHS 3,600</option>
+                                    <option value="data" data-price="3600">Data Analytics - GHS 3,600</option>
+                                    <option value="backend" data-price="4500">Backend Development - GHS 4,500</option>
+                                    <option value="ml" data-price="6000">Machine Learning - GHS 6,000</option>
+                                    <option value="web" data-price="5400">Web Development - GHS 5,400</option>
+                                    <option value="ai" data-price="8800">AI Agent Engineering - GHS 8,800</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="form-section">
+                        <h3>Payment Method</h3>
+                        <div class="payment-methods">
+                            <label class="payment-method selected">
+                                <input type="radio" name="paymentMethod" value="momo" checked onchange="updatePaymentDisplay()">
+                                <span class="method-label">📱 Mobile Money</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="card" onchange="updatePaymentDisplay()">
+                                <span class="method-label">💳 Credit/Debit Card</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="bank" onchange="updatePaymentDisplay()">
+                                <span class="method-label">🏦 Bank Transfer</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="installment" onchange="updatePaymentDisplay()">
+                                <span class="method-label">📅 Installment Plan</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Payment Details (Dynamic) -->
+                    <div class="form-section" id="paymentDetails">
+                        <h3>Payment Details</h3>
+                        <div id="momoDetails" class="method-details">
+                            <div class="form-row full">
+                                <div class="form-group">
+                                    <label for="momoProvider">MoMo Provider *</label>
+                                    <select id="momoProvider" required>
+                                        <option value="">Select provider...</option>
+                                        <option value="mtn">MTN Mobile Money</option>
+                                        <option value="vodafone">Vodafone Cash</option>
+                                        <option value="airteltigo">AirtelTigo Money</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row full">
+                                <div class="form-group">
+                                    <label for="momoNumber">Phone Number *</label>
+                                    <input type="tel" id="momoNumber" placeholder="e.g., 05XXXXXXXXX" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Billing Address -->
+                    <div class="form-section">
+                        <h3>Billing Address</h3>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label for="address">Address *</label>
+                                <input type="text" id="address" name="address" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="region">Region *</label>
+                                <input type="text" id="region" name="region" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms Agreement -->
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label style="display: flex; gap: 0.5rem; font-weight: 400;">
+                                <input type="checkbox" name="terms" required>
+                                <span>I agree to the <a href="/terms.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Terms & Conditions</a> and <a href="/privacy.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Privacy Policy</a></span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h3 class="summary-title">Order Summary</h3>
+
+                    <div class="discount-section">
+                        <p style="font-size: 0.85rem; color: #666; margin-bottom: 0.7rem;">Have a discount code?</p>
+                        <div class="discount-input">
+                            <input type="text" id="discountCode" placeholder="Enter code">
+                            <button type="button" onclick="applyDiscount()">Apply</button>
+                        </div>
+                    </div>
+
+                    <div class="summary-item">
+                        <span class="summary-label">Programme</span>
+                        <span class="summary-value" id="programmeName">Not selected</span>
+                    </div>
+
+                    <div class="summary-item">
+                        <span class="summary-label">Programme Fee</span>
+                        <span class="summary-value" id="programmeFee">GHS 0.00</span>
+                    </div>
+
+                    <div class="summary-item" id="discountLine" style="display: none;">
+                        <span class="summary-label">Discount</span>
+                        <span class="summary-value" id="discountAmount">-GHS 0.00</span>
+                    </div>
+
+                    <div class="summary-item total">
+                        <span>Total Due</span>
+                        <span id="totalAmount">GHS 0.00</span>
+                    </div>
+
+                    <div class="security-badge">
+                        🔒 Your payment is 100% secure and encrypted
+                    </div>
+
+                    <button type="submit" form="paymentForm" class="checkout-btn">Complete Payment</button>
+                    <a href="/pricing.html" class="continue-shopping">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>KELLASTECH</h3>
+                <p>Practical AI, Data & Software Skills for the Real World</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="/">Home</a>
+                <a href="/pricing.html">Pricing</a>
+                <a href="/terms.html">Terms</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="/faq.html">FAQ</a>
+                <a href="/contact.html">Contact Us</a>
+                <a href="/terms.html">Legal</a>
+            </div>
+            <div class="footer-section">
+                <h3>Get In Touch</h3>
+                <a href="mailto:kellastechnlonogy@gmail.com">kellastechnlonogy@gmail.com</a>
+                <a href="tel:+233201926457">+233 201 926 457</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 KELLASTECH. All rights reserved.</p>
+            <p>Building the next generation of tech professionals in Ghana</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        function updateTotal() {
+            const programme = document.getElementById('programme');
+            const selectedOption = programme.options[programme.selectedIndex];
+            const price = selectedOption.getAttribute('data-price') || '0';
+            const name = selectedOption.text.split(' - ')[0];
+
+            document.getElementById('programmeName').textContent = name;
+            document.getElementById('programmeFee').textContent = `GHS ${parseFloat(price).toLocaleString('en-US', {minimumFractionDigits: 2})}`;
+            document.getElementById('totalAmount').textContent = `GHS ${parseFloat(price).toLocaleString('en-US', {minimumFractionDigits: 2})}`;
+        }
+
+        function updatePaymentDisplay() {
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const details = document.getElementById('paymentDetails');
+            
+            let html = '<h3>Payment Details</h3>';
+            
+            if (method === 'momo') {
+                html += `
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="momoProvider">MoMo Provider *</label>
+                            <select id="momoProvider" required>
+                                <option value="">Select provider...</option>
+                                <option value="mtn">MTN Mobile Money</option>
+                                <option value="vodafone">Vodafone Cash</option>
+                                <option value="airteltigo">AirtelTigo Money</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="momoNumber">Phone Number *</label>
+                            <input type="tel" id="momoNumber" placeholder="e.g., 05XXXXXXXXX" required>
+                        </div>
+                    </div>
+                `;
+            } else if (method === 'card') {
+                html += `
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="cardName">Cardholder Name *</label>
+                            <input type="text" id="cardName" required>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number *</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date *</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV *</label>
+                            <input type="text" id="cvv" placeholder="123" required>
+                        </div>
+                    </div>
+                `;
+            } else if (method === 'bank') {
+                html += `
+                    <div style="background: #f9f9f9; padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                        <p style="font-weight: 600; margin-bottom: 1rem; color: var(--dark);">Bank Transfer Details:</p>
+                        <p style="margin-bottom: 0.5rem;"><strong>Bank:</strong> Ghana Commercial Bank</p>
+                        <p style="margin-bottom: 0.5rem;"><strong>Account Name:</strong> KELLASTECH Ltd</p>
+                        <p style="margin-bottom: 0.5rem;"><strong>Account Number:</strong> 5021-8534-9876</p>
+                        <p style="margin-bottom: 1rem;"><strong>Reference:</strong> Your Email Address</p>
+                        <p style="font-size: 0.85rem; color: #666;">Please include your email as reference. Confirmation may take 1-2 business days.</p>
+                    </div>
+                `;
+            } else if (method === 'installment') {
+                html += `
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="installments">Number of Installments *</label>
+                            <select id="installments" required>
+                                <option value="">Select plan...</option>
+                                <option value="3">3 Months</option>
+                                <option value="6">6 Months</option>
+                                <option value="12">12 Months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="background: rgba(6, 214, 160, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                        <p style="font-size: 0.9rem; color: #666;">First payment is due immediately. Remaining balance will be divided equally across your selected period.</p>
+                    </div>
+                `;
+            }
+            
+            details.innerHTML = html;
+        }
+
+        function applyDiscount() {
+            alert('Discount code validation coming soon!');
+        }
+
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Payment processing would happen here. Thank you for enrolling!');
+            // In production, this would send to a payment processor
+        });
+
+        // Initialize
+        updateTotal();
+    </script>
+</body>
+</html>

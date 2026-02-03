@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - KELLASTECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --text: #2D3142;
+            --success: #06D6A0;
+            --gradient: linear-gradient(135deg, #004E89 0%, #1A659E 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Archivo', -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: white;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .nav-login {
+            background: transparent;
+            color: white;
+        }
+        
+        .nav-login:hover {
+            background: white;
+            color: var(--secondary);
+        }
+        
+        .nav-signup {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .nav-signup:hover {
+            background: #FF5722;
+            border-color: #FF5722;
+        }
+        
+        /* Header */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-weight: 900;
+        }
+        
+        .faq-category {
+            margin: 3rem 0;
+        }
+        
+        .faq-category h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .faq-question:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            display: none;
+            padding: 0 1.5rem 1.5rem;
+            color: #666;
+            line-height: 1.8;
+            border-top: 1px solid #e0e0e0;
+            background: #fafafa;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .search-box {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Archivo', sans-serif;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .cta-section {
+            text-align: center;
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 12px;
+            margin: 3rem 0;
+        }
+        
+        .cta-section h2 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #FF5722;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #999;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">KELLASTECH</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="programmes.html">Programmes</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li class="nav-buttons">
+                    <a href="login.html" class="nav-btn nav-login">Login</a>
+                    <a href="signup.html" class="nav-btn nav-signup">Sign Up</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Header -->
+    <header>
+        <h1>Frequently Asked Questions</h1>
+        <p>Find answers to common questions about KELLASTECH</p>
+    </header>
+    
+    <div class="container">
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search FAQs...">
+        </div>
+        
+        <!-- General Questions -->
+        <div class="faq-category">
+            <h2>🎓 General Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is KELLASTECH?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    KELLASTECH is a technology skills development programme based in Ghana that provides practical, industry-relevant training in areas such as Python Programming, Data Analytics, Web Development, Machine Learning, and Cloud Computing. We aim to empower young Ghanaians with the skills needed for a successful tech career.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Who can enroll in KELLASTECH programmes?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Anyone with a passion for technology can enroll in our programmes, regardless of age or educational background. We have courses for beginners through advanced learners. You just need a laptop and internet connection to get started.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are the programme durations?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Our programmes range from 8 to 12 weeks depending on the course. Most are offered 3-4 times per week. You can check the specific duration for each programme on our Programmes page.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How much do the programmes cost?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Programme costs range from GHS 500 to GHS 800 depending on the course complexity and duration. We also offer flexible payment options and occasional discounts for groups. Contact us for more details.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Enrolment & Registration -->
+        <div class="faq-category">
+            <h2>📝 Enrolment & Registration</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do I sign up for a programme?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Simply click on "Sign Up" button on our website, fill in your details, select your desired programme, and complete the registration. You'll receive a confirmation email with further instructions.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are the prerequisites for each programme?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Most of our beginner programmes require no prior experience. For intermediate and advanced courses, we recommend basic programming knowledge. Check individual programme descriptions for specific prerequisites.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I change my programme after registration?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, you can change your programme within the first week of the course at no additional cost. After that, programme changes may incur a small fee. Contact our support team for assistance.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Do you offer refunds?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We offer a full refund if you withdraw within the first 7 days of registration. After that, partial refunds may be available depending on your progress in the course. Contact us for specific refund requests.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Learning & Curriculum -->
+        <div class="faq-category">
+            <h2>💻 Learning & Curriculum</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the teaching methodology?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We use a hands-on, project-based learning approach combined with theoretical instruction. Each course includes live classes, practical assignments, real-world projects, and mentor support.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Are the classes live or recorded?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Classes are live and interactive to ensure real-time engagement with instructors and peers. All sessions are recorded and made available for students who miss a class.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Do you provide course materials?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, all course materials including lecture slides, code files, assignments, and resources are provided through our student portal. Materials remain accessible for 6 months after course completion.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What happens if I fall behind?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We provide one-on-one mentor support to help you catch up. Recorded sessions and additional resources are available. Our instructors are committed to ensuring every student succeeds.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Certification & Career Support -->
+        <div class="faq-category">
+            <h2>🏆 Certification & Career Support</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Do I get a certificate after completing the course?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, upon successful completion of any KELLASTECH programme, you receive a certificate that is recognized by leading tech companies in Ghana and beyond. The certificate details the skills you've acquired.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Will KELLASTECH help me find a job?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We provide career support services including resume review, interview preparation, and job placement assistance. Our partnerships with leading tech companies provide direct access to job opportunities.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I build a portfolio with KELLASTECH?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! Each programme includes hands-on projects that become part of your professional portfolio. These projects showcase your skills to potential employers.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Technical Support -->
+        <div class="faq-category">
+            <h2>⚙️ Technical Support</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are the technical requirements?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    You need a laptop (Windows, Mac, or Linux), at least 4GB RAM, stable internet connection (5 Mbps recommended), and modern web browser. Specific software requirements depend on your chosen programme.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do I access the learning platform?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    After registration, you'll receive login credentials to access our learning portal. From there, you can attend live classes, access materials, submit assignments, and communicate with instructors.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What if I have technical issues?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Our technical support team is available 24/7 to help. You can reach us via email (kellastechnlonogy@gmail.com) or through the support chat on our platform.
+                </div>
+            </div>
+        </div>
+        
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Still have questions?</h2>
+            <p>Can't find the answer you're looking for? Get in touch with our support team.</p>
+            <a href="contact.html" class="btn">Contact Us</a>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background: var(--gradient); color: white;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 3rem 1rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                <div><div style="margin-bottom: 1.5rem;"><h4 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem;">KELLASTECH</h4><span style="color: var(--primary); font-weight: 700;">Ghana's Tech Skills Initiative</span></div><p style="color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; line-height: 1.8;">Ghana's premier digital skills initiative committed to capacity building and workforce readiness in technology. Building the next generation of tech professionals.</p><div style="display: flex; gap: 1rem;"><a href="https://twitter.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-weight: bold; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">𝕏</a><a href="https://linkedin.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-weight: bold; font-size: 0.8rem; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">in</a><a href="https://youtube.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">▶</a><a href="https://t.me" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">💬</a></div></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Quick Links</h4><ul style="list-style: none;"><li style="margin-bottom: 0.75rem;"><a href="index.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Home</a></li><li style="margin-bottom: 0.75rem;"><a href="about.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">About Us</a></li><li style="margin-bottom: 0.75rem;"><a href="programmes.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Programmes</a></li><li style="margin-bottom: 0.75rem;"><a href="contact.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Contact</a></li></ul></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Support</h4><ul style="list-style: none;"><li style="margin-bottom: 0.75rem;"><a href="faq.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">FAQ</a></li><li style="margin-bottom: 0.75rem;"><a href="terms.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Terms & Conditions</a></li><li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Student Login</a></li></ul></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Contact Us</h4><ul style="list-style: none;"><li style="margin-bottom: 1rem; display: flex; gap: 0.75rem;"><div style="width: 40px; height: 40px; background: rgba(255, 107, 53, 0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--primary);">📱</div><div><div style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Phone / WhatsApp</div><div style="font-weight: 500;">0201926457 / 0547983235</div></div></li><li style="display: flex; gap: 0.75rem;"><div style="width: 40px; height: 40px; background: rgba(247, 184, 1, 0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent);">✉️</div><div><div style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Email</div><a href="mailto:kellastechnology@gmail.com" style="font-weight: 500; color: white; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='white'">kellastechnology@gmail.com</a></div></li></ul></div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+                <div style="display: flex; flex-direction: column; gap: 1rem; text-align: center;">
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">© 2026 KELLASTECH. All rights reserved.</p>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Made with <span style="color: var(--primary);">♥</span> in Ghana 🇬🇭</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                faqItems.forEach(i => i.classList.remove('active'));
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keyup', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question span:first-child').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

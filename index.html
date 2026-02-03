@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KELLASTECH - Practical AI, Data & Software Skills for the Real World</title>
+    <meta name="description" content="Ghana-based technology skills development programme offering hands-on training in AI, Data Analytics, Machine Learning, and Software Engineering.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --text: #2D3142;
+            --success: #06D6A0;
+            --gradient: linear-gradient(135deg, #004E89 0%, #1A659E 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Archivo', -apple-system, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a[href="admin.html"] {
+            background: var(--primary);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            margin-left: 1rem;
+        }
+        
+        .nav-links a[href="admin.html"]:hover {
+            background: #FF5722;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .auth-btn {
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Archivo', sans-serif;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .login-btn {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--primary);
+        }
+        
+        .login-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .signup-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .signup-btn:hover {
+            background: #FF5722;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        
+        .modal h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .modal .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-family: 'Archivo', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .modal .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .modal-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-family: 'Archivo', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .modal-btn:hover {
+            background: #FF5722;
+        }
+        
+        .modal-toggle {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .modal-toggle button {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(247, 184, 1, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .hero .tagline {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 700px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        
+        .hero-points {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        
+        .hero-point {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .hero-point::before {
+            content: '→';
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: 'Archivo', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: #ff5722;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--secondary);
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            margin-top: 1rem;
+            animation: fadeInUp 0.8s ease 1s both;
+        }
+        
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-header h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Why Kellastech */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .feature-card:hover h3 {
+            color: var(--primary);
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        /* Programmes */
+        .programmes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .programme-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .programme-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .programme-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .programme-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary);
+        }
+        
+        .programme-header {
+            background: var(--gradient);
+            padding: 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .programme-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .programme-card:hover .programme-header::before {
+            transform: scale(1.2);
+        }
+        
+        .programme-header h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .programme-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .programme-body {
+            padding: 2rem;
+        }
+        
+        .programme-body h4 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .programme-body ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .programme-body li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #555;
+        }
+        
+        .programme-body li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .outcome {
+            background: #f0f8ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            margin-top: 1.5rem;
+        }
+        
+        .outcome strong {
+            color: var(--secondary);
+        }
+        
+        /* Pricing Table */
+        .pricing-table {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            margin: 3rem 0;
+        }
+        
+        .pricing-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .pricing-table th {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .pricing-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .pricing-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-info {
+            background: var(--gradient);
+            padding: 3rem;
+            border-radius: 16px;
+            color: white;
+        }
+        
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .contact-details p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .contact-details a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        
+        .contact-details a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Archivo', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modern animations */
+        @keyframes floatUp {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 107, 53, 0.3), 0 4px 20px rgba(255, 107, 53, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(255, 107, 53, 0.5), 0 8px 30px rgba(255, 107, 53, 0.3);
+            }
+        }
+
+        @keyframes rotate-slow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes scale-in {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-image {
+            animation: floatUp 3s ease-in-out infinite, slideInRight 0.8s ease 0.5s both;
+        }
+
+        .ai-agents-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 3rem;
+            position: relative;
+            animation: scale-in 0.8s ease 0.6s both;
+        }
+
+        .ai-agents-img {
+            max-width: 100%;
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.3), 0 8px 40px rgba(0, 78, 137, 0.2);
+            animation: pulse-glow 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .ai-agents-img:hover {
+            transform: scale(1.02);
+        }
+
+        .ai-badge {
+            position: absolute;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            animation: float-badge 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .ai-badge-top {
+            top: -20px;
+            right: 10%;
+        }
+
+        .ai-badge-bottom {
+            bottom: -20px;
+            left: 10%;
+        }
+
+        @keyframes float-badge {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .feature-card {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+        .feature-card:nth-child(5) { animation-delay: 0.5s; }
+        .feature-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .programme-card {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .programme-card:nth-child(1) { animation-delay: 0.1s; }
+        .programme-card:nth-child(2) { animation-delay: 0.2s; }
+        .programme-card:nth-child(3) { animation-delay: 0.3s; }
+        .programme-card:nth-child(4) { animation-delay: 0.4s; }
+        .programme-card:nth-child(5) { animation-delay: 0.5s; }
+        .programme-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        /* Alert/Notification Box */
+        .disclaimer-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .disclaimer-box::before {
+            content: '⚠️';
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                padding: 2rem;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s;
+                gap: 1.5rem;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .programmes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* AI Chatbot Styles */
+        .chatbot-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 380px;
+            height: 520px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 40px rgba(0,0,0,0.16);
+            display: flex;
+            flex-direction: column;
+            font-family: 'Archivo', sans-serif;
+            z-index: 9999;
+            transition: all 0.3s ease;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chatbot-widget.hidden {
+            transform: translateY(600px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .chatbot-header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 1.2rem;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .chatbot-header h3 {
+            font-size: 1.1rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .chatbot-close-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-close-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .chatbot-close-btn:active {
+            transform: rotate(90deg) scale(0.95);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 1.2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .chatbot-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb:hover {
+            background: #E55A2B;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 85%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            word-wrap: break-word;
+            word-break: break-word;
+        }
+
+        .message.bot .message-content {
+            background: #f0f0f0;
+            color: #333;
+            border-radius: 12px 12px 12px 0;
+        }
+
+        .message.user .message-content {
+            background: var(--primary);
+            color: white;
+            border-radius: 12px 12px 0 12px;
+        }
+
+        .chatbot-input-area {
+            padding: 1rem 1.2rem;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 0.6rem;
+            flex-shrink: 0;
+            background: white;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            font-family: 'Archivo', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            min-height: 40px;
+        }
+
+        .chatbot-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+        }
+
+        .chatbot-input::placeholder {
+            color: #999;
+        }
+
+        .chatbot-send-btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 0;
+        }
+
+        .chatbot-send-btn:hover {
+            background: #E55A2B;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(255,107,53,0.3);
+        }
+
+        .chatbot-send-btn:active {
+            transform: translateY(0);
+        }
+
+        .chatbot-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, #E55A2B 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255,107,53,0.4);
+            transition: all 0.3s;
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .chatbot-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 7px 25px rgba(255,107,53,0.5);
+        }
+
+        .chatbot-toggle-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Tablet Responsive (769px - 1024px) */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .chatbot-widget {
+                width: 360px;
+                height: 500px;
+                bottom: 25px;
+                right: 25px;
+            }
+
+            .chatbot-header h3 {
+                font-size: 1rem;
+            }
+
+            .message-content {
+                font-size: 0.9rem;
+                padding: 0.7rem 0.9rem;
+            }
+        }
+
+        /* Mobile Responsive (max-width: 768px) */
+        @media (max-width: 768px) {
+            .chatbot-widget {
+                position: fixed;
+                bottom: 0;
+                right: 0;
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+                max-height: 100vh;
+            }
+
+            .chatbot-widget.hidden {
+                transform: translateY(100vh);
+            }
+
+            .chatbot-header {
+                padding: 1.2rem 1rem;
+            }
+
+            .chatbot-header h3 {
+                font-size: 1.1rem;
+            }
+
+            .chatbot-messages {
+                padding: 1rem;
+            }
+
+            .message-content {
+                max-width: 90%;
+                font-size: 0.95rem;
+            }
+
+            .chatbot-input-area {
+                padding: 1rem;
+                gap: 0.5rem;
+            }
+
+            .chatbot-input {
+                font-size: 1rem;
+                padding: 0.75rem 0.9rem;
+            }
+
+            .chatbot-toggle-btn {
+                width: 56px;
+                height: 56px;
+                bottom: 16px;
+                right: 16px;
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Small Mobile (max-width: 480px) */
+        @media (max-width: 480px) {
+            .chatbot-widget {
+                height: 100vh;
+            }
+
+            .chatbot-header {
+                padding: 1rem 0.9rem;
+            }
+
+            .chatbot-header h3 {
+                font-size: 1rem;
+            }
+
+            .chatbot-messages {
+                padding: 0.9rem;
+                gap: 0.6rem;
+            }
+
+            .message-content {
+                max-width: 92%;
+                font-size: 0.9rem;
+                padding: 0.7rem 0.85rem;
+            }
+
+            .message.bot .message-content {
+                border-radius: 10px 10px 10px 0;
+            }
+
+            .message.user .message-content {
+                border-radius: 10px 10px 0 10px;
+            }
+
+            .chatbot-input-area {
+                padding: 0.9rem;
+                gap: 0.4rem;
+            }
+
+            .chatbot-input {
+                font-size: 0.95rem;
+                padding: 0.7rem 0.8rem;
+                min-height: 38px;
+            }
+
+            .chatbot-close-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 1.2rem;
+            }
+
+            .chatbot-toggle-btn {
+                width: 52px;
+                height: 52px;
+                bottom: 12px;
+                right: 12px;
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">KELLASTECH</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#programmes">Programmes</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="#fees">Fees</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="admin.html">Admin</a></li>
+                 <li><a href="signup.html">Signup</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="auth-btn login-btn" onclick="openLoginModal()">Login</button>
+                <!-- <button class="auth-btn signup-btn" onclick="openSignupModal()">Sign Up</button> -->
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>KELLASTECH</h1>
+            <p class="tagline">Practical AI, Data & Software Skills for the Real World</p>
+            <p>Hands-on technology skills development programme designed to equip learners with practical, industry-relevant skills in Artificial Intelligence, Data Analytics, and Software Engineering.</p>
+            
+            <div class="hero-points">
+                <div class="hero-point">Build skills</div>
+                <div class="hero-point">Build projects</div>
+                <div class="hero-point">Build your future</div>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="apply.html" class="btn btn-primary">Apply Now</a>
+                <a href="#programmes" class="btn btn-secondary">Explore Programmes</a>
+            </div>
+            
+            <div class="location-badge">
+                📍 Ghana | 💻 Hybrid & Online Learning
+            </div>
+            
+            <!-- AI Agents Section -->
+            <div class="ai-agents-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23001a4d;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%23003d7a;stop-opacity:1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='600' fill='url(%23bg)'/%3E%3Ctext x='600' y='250' font-size='96' font-weight='bold' text-anchor='middle' fill='%2300ffff' font-family='Arial, sans-serif'%3EMASTERING%3C/text%3E%3Ctext x='600' y='350' font-size='96' font-weight='bold' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif'%3EAI AGENTS%3C/text%3E%3Ccircle cx='300' cy='450' r='80' fill='%23e0f7ff' opacity='0.3'/%3E%3Ccircle cx='900' cy='450' r='80' fill='%23e0f7ff' opacity='0.3'/%3E%3Ccircle cx='200' cy='150' r='60' fill='%23ffaa00' opacity='0.2'/%3E%3Ccircle cx='1000' cy='100' r='50' fill='%23ff6b35' opacity='0.2'/%3E%3C/svg%3E" alt="Mastering AI Agents" class="ai-agents-img hero-image">
+                <div class="ai-badge ai-badge-top">🤖 AI-Powered Learning</div>
+                <div class="ai-badge ai-badge-bottom">⚡ Master AI Agents</div>
+            </div>
+            
+            <div class="nova-ai-video" style="margin-top: 3rem; text-align: center; width: 100%; overflow: hidden;">
+                <h3 style="color: var(--secondary); margin-bottom: 1rem; font-size: 1.3rem; animation: fadeInUp 0.8s ease 0.7s both;">Experience Nova AI</h3>
+                <video width="100%" height="auto" style="border-radius: 12px; box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1); animation: fadeInUp 0.8s ease 0.8s both; object-fit: cover;" controls autoplay muted>
+                    <source src="ai_vid.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Kellastech -->
+    <section id="why">
+        <div class="section-header">
+            <h2>Why Choose KELLASTECH?</h2>
+            <p>We focus on learning by doing, mentorship, and real-world projects — not theory alone.</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Project-Based Learning</h3>
+                <p>Build real-world projects that showcase your skills and enhance your portfolio.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛠️</div>
+                <h3>Industry-Relevant Tools</h3>
+                <p>Learn the tools and technologies that companies actually use in production.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Expert Mentorship</h3>
+                <p>Get guidance from experienced instructors and industry professionals.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>Portfolio-Focused</h3>
+                <p>Graduate with a strong portfolio that demonstrates your capabilities to employers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <h3>Flexible Schedules</h3>
+                <p>Learn at your own pace with flexible class timings that fit your lifestyle.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Community Support</h3>
+                <p>Join a vibrant community of learners and tech professionals.</p>
+            </div>
+        </div>
+        
+        <div class="disclaimer-box">
+            <div>
+                <strong>Important Note:</strong> Kellastech is a non-accredited, non-certification programme focused on practical skills development and mentorship.
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background: white;">
+        <div class="section-header">
+            <h2>About KELLASTECH</h2>
+        </div>
+        
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h3 style="font-size: 1.8rem; color: var(--secondary); margin-bottom: 1rem;">Who We Are</h3>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                Kellastech is a Ghana-based digital skills initiative committed to capacity building and workforce readiness in technology. We bridge the gap between theory and practice by helping learners gain hands-on experience through real-world projects and mentorship.
+            </p>
+            
+            <h3 style="font-size: 1.8rem; color: var(--secondary); margin-bottom: 1rem;">Our Mission</h3>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                To empower learners with practical technology skills that improve employability, innovation, and economic opportunity.
+            </p>
+            
+            <h3 style="font-size: 1.8rem; color: var(--secondary); margin-bottom: 1rem;">Our Vision</h3>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                To build a strong community of skilled tech professionals contributing to Ghana's digital transformation.
+            </p>
+        </div>
+    </section>
+
+    <!-- Programmes Section -->
+    <section id="programmes">
+        <div class="section-header">
+            <h2>Our Programmes</h2>
+            <p>Choose from our comprehensive technology training programmes</p>
+        </div>
+        
+        <div class="programmes-grid">
+            <!-- Python Programming -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>Python Programming</h3>
+                    <div class="programme-meta">
+                        <span>6 Months</span>
+                        <span>GHS 3,600</span>
+                    </div>
+                </div>
+                <div class="programme-body">
+                    <h4>Course Modules</h4>
+                    <ul>
+                        <li><strong>Module 1:</strong> Python Fundamentals & Environment Setup</li>
+                        <li><strong>Module 2:</strong> Data Types, Variables & Control Flow</li>
+                        <li><strong>Module 3:</strong> Functions, Modules & Libraries</li>
+                        <li><strong>Module 4:</strong> Data Structures (Lists, Tuples, Dicts, Sets)</li>
+                        <li><strong>Module 5:</strong> Object-Oriented Programming (Classes & Objects)</li>
+                        <li><strong>Module 6:</strong> File Handling & Exception Handling</li>
+                        <li><strong>Module 7:</strong> Web Scraping & API Integration</li>
+                        <li><strong>Module 8:</strong> Git, GitHub & Collaboration</li>
+                    </ul>
+                    <h4>Learning Outcomes</h4>
+                    <ul>
+                        <li>Write clean, efficient Python code</li>
+                        <li>Build command-line applications</li>
+                        <li>Understand OOP principles</li>
+                        <li>Work with external APIs & databases</li>
+                        <li>Automate repetitive tasks</li>
+                    </ul>
+                    <div class="outcome">
+                        <strong>Certificate Project:</strong> Python Portfolio with 3+ projects
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Data Analytics -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>Data Analytics</h3>
+                    <div class="programme-meta">
+                        <span>4 Months</span>
+                        <span>GHS 3,600</span>
+                    </div>
+                </div>
+                <div class="programme-body">
+                    <h4>Course Modules</h4>
+                    <ul>
+                        <li><strong>Module 1:</strong> Introduction to Data & Analytics Fundamentals</li>
+                        <li><strong>Module 2:</strong> Excel Advanced (Pivot Tables, Formulas, Charts)</li>
+                        <li><strong>Module 3:</strong> SQL for Data Extraction & Querying</li>
+                        <li><strong>Module 4:</strong> Power BI Desktop & Data Modeling</li>
+                        <li><strong>Module 5:</strong> Data Visualization & Storytelling</li>
+                        <li><strong>Module 6:</strong> Dashboard Design & Interactivity</li>
+                        <li><strong>Module 7:</strong> Business Intelligence Concepts</li>
+                        <li><strong>Module 8:</strong> Real-World Analytics Project</li>
+                    </ul>
+                    <h4>Learning Outcomes</h4>
+                    <ul>
+                        <li>Extract & analyze data using SQL</li>
+                        <li>Create professional dashboards in Power BI</li>
+                        <li>Tell compelling data stories</li>
+                        <li>Generate actionable business insights</li>
+                        <li>Build KPI tracking systems</li>
+                    </ul>
+                    <div class="outcome">
+                        <strong>Certificate Project:</strong> Complete Business Dashboard + Analytics Report
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Backend Development -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>Backend Development & APIs</h3>
+                    <div class="programme-meta">
+                        <span>5 Months</span>
+                        <span>GHS 4,500</span>
+                    </div>
+                </div>
+                <div class="programme-body">
+                    <h4>Course Modules</h4>
+                    <ul>
+                        <li><strong>Module 1:</strong> Backend Fundamentals & Server Architecture</li>
+                        <li><strong>Module 2:</strong> Node.js & Express (Web Framework)</li>
+                        <li><strong>Module 3:</strong> RESTful API Design Principles</li>
+                        <li><strong>Module 4:</strong> SQL Databases (PostgreSQL, MySQL)</li>
+                        <li><strong>Module 5:</strong> NoSQL Databases (MongoDB)</li>
+                        <li><strong>Module 6:</strong> Authentication & Authorization (JWT, OAuth)</li>
+                        <li><strong>Module 7:</strong> API Testing & Documentation</li>
+                        <li><strong>Module 8:</strong> Deployment & DevOps Basics</li>
+                        <li><strong>Module 9:</strong> Building Full-Stack Applications</li>
+                    </ul>
+                    <h4>Learning Outcomes</h4>
+                    <ul>
+                        <li>Design & build RESTful APIs</li>
+                        <li>Manage databases efficiently</li>
+                        <li>Implement secure authentication</li>
+                        <li>Deploy applications to production</li>
+                        <li>Work with modern backend tools</li>
+                    </ul>
+                    <div class="outcome">
+                        <strong>Certificate Project:</strong> Full-featured Backend API + Database
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Machine Learning -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>Machine Learning with Python</h3>
+                    <div class="programme-meta">
+                        <span>7 Months</span>
+                        <span>GHS 6,000</span>
+                    </div>
+                </div>
+                <div class="programme-body">
+                    <h4>Course Modules</h4>
+                    <ul>
+                        <li><strong>Module 1:</strong> ML Fundamentals & Problem-Solving</li>
+                        <li><strong>Module 2:</strong> NumPy & Pandas for Data Processing</li>
+                        <li><strong>Module 3:</strong> Exploratory Data Analysis (EDA)</li>
+                        <li><strong>Module 4:</strong> Feature Engineering & Selection</li>
+                        <li><strong>Module 5:</strong> Supervised Learning (Regression & Classification)</li>
+                        <li><strong>Module 6:</strong> Unsupervised Learning (Clustering & Dimensionality Reduction)</li>
+                        <li><strong>Module 7:</strong> Model Evaluation & Hyperparameter Tuning</li>
+                        <li><strong>Module 8:</strong> Introduction to Deep Learning & Neural Networks</li>
+                        <li><strong>Module 9:</strong> ML Deployment & Production Pipeline</li>
+                    </ul>
+                    <h4>Learning Outcomes</h4>
+                    <ul>
+                        <li>Build predictive models from scratch</li>
+                        <li>Optimize model performance</li>
+                        <li>Handle real-world data challenges</li>
+                        <li>Implement neural networks</li>
+                        <li>Deploy ML models in production</li>
+                    </ul>
+                    <div class="outcome">
+                        <strong>Certificate Project:</strong> End-to-End ML Project (Prediction Model)
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Web Development Full Stack -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>Web Development Full Stack</h3>
+                    <div class="programme-meta">
+                        <span>6 Months</span>
+                        <span>GHS 5,400</span>
+                    </div>
+                </div>
+                <div class="programme-body">
+                    <h4>Course Modules</h4>
+                    <ul>
+                        <li><strong>Module 1:</strong> HTML5 Fundamentals & Semantic Web</li>
+                        <li><strong>Module 2:</strong> CSS3 Advanced (Flexbox, Grid, Animations)</li>
+                        <li><strong>Module 3:</strong> JavaScript Fundamentals & DOM Manipulation</li>
+                        <li><strong>Module 4:</strong> Modern JavaScript (ES6+, Async/Await)</li>
+                        <li><strong>Module 5:</strong> React.js Fundamentals & Hooks</li>
+                        <li><strong>Module 6:</strong> State Management (Redux, Context API)</li>
+                        <li><strong>Module 7:</strong> Backend Integration & APIs</li>
+                        <li><strong>Module 8:</strong> Responsive Design & Mobile-First</li>
+                        <li><strong>Module 9:</strong> Deployment & Performance Optimization</li>
+                    </ul>
+                    <h4>Learning Outcomes</h4>
+                    <ul>
+                        <li>Design beautiful, responsive websites</li>
+                        <li>Build interactive web applications</li>
+                        <li>Connect frontend to backend APIs</li>
+                        <li>Implement modern web standards</li>
+                        <li>Deploy websites to production</li>
+                    </ul>
+                    <div class="outcome">
+                        <strong>Certificate Project:</strong> Full-Stack Web Application
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Agent Engineering -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>AI Agent Engineering</h3>
+                    <div class="programme-meta">
+                        <span>9 Months</span>
+                        <span>GHS 8,800</span>
+                    </div>
+                </div>
+                <div class="programme-body">
+                    <h4>Course Modules</h4>
+                    <ul>
+                        <li><strong>Module 1:</strong> AI & LLM Fundamentals</li>
+                        <li><strong>Module 2:</strong> Prompt Engineering Techniques</li>
+                        <li><strong>Module 3:</strong> Working with OpenAI & Other LLM APIs</li>
+                        <li><strong>Module 4:</strong> Building AI Agent Workflows</li>
+                        <li><strong>Module 5:</strong> Retrieval-Augmented Generation (RAG)</li>
+                        <li><strong>Module 6:</strong> Vector Databases & Embeddings</li>
+                        <li><strong>Module 7:</strong> Autonomous Agent Design Patterns</li>
+                        <li><strong>Module 8:</strong> Evaluation & Safety Frameworks</li>
+                        <li><strong>Module 9:</strong> Building Production AI Applications</li>
+                    </ul>
+                    <h4>Learning Outcomes</h4>
+                    <ul>
+                        <li>Design intelligent AI agents</li>
+                        <li>Implement advanced RAG systems</li>
+                        <li>Optimize prompt engineering</li>
+                        <li>Build scalable AI applications</li>
+                        <li>Deploy agents in production environments</li>
+                    </ul>
+                    <div class="outcome">
+                        <strong>Certificate Project:</strong> Production-Ready AI Agent Application
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How We Teach -->
+    <section style="background: white;">
+        <div class="section-header">
+            <h2>How We Teach</h2>
+            <p>Our approach ensures learners don't just know — they can do</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Instructor-Led Sessions</h3>
+                <p>Learn from experienced professionals through structured, guided lessons.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Hands-On Labs</h3>
+                <p>Practice what you learn through coding labs and practical exercises.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Real-World Projects</h3>
+                <p>Work on industry-relevant projects that mirror actual workplace challenges.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Mentorship & Peer Learning</h3>
+                <p>Benefit from one-on-one mentorship and collaborative learning with peers.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Capstone Projects</h3>
+                <p>Demonstrate your skills with a comprehensive final project.</p>
+            </div>
+        </div>
+        
+        <div style="max-width: 800px; margin: 3rem auto; background: #f0f8ff; padding: 2rem; border-radius: 12px; border-left: 4px solid var(--secondary);">
+            <h3 style="color: var(--secondary); margin-bottom: 1rem;">Assessment Structure</h3>
+            <ul style="list-style: none;">
+                <li style="padding: 0.5rem 0;">📝 <strong>Assignments & Labs:</strong> 30%</li>
+                <li style="padding: 0.5rem 0;">🔧 <strong>Mini Projects:</strong> 30%</li>
+                <li style="padding: 0.5rem 0;">🎯 <strong>Final Capstone Project:</strong> 40%</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Fees & Payment -->
+    <section id="fees">
+        <div class="section-header">
+            <h2>Fees & Payment</h2>
+            <p>Transparent pricing with flexible payment options</p>
+        </div>
+        
+        <div class="pricing-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Programme</th>
+                        <th>Fee (GHS)</th>
+                        <th>Duration</th>
+                        <th>Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🐍 Python Programming</td>
+                        <td><span class="price">3,600</span></td>
+                        <td>6 Months</td>
+                        <td>Beginner</td>
+                    </tr>
+                    <tr>
+                        <td>📊 Data Analytics</td>
+                        <td><span class="price">3,600</span></td>
+                        <td>4 Months</td>
+                        <td>Intermediate</td>
+                    </tr>
+                    <tr>
+                        <td>⚙️ Backend Development</td>
+                        <td><span class="price">4,500</span></td>
+                        <td>5 Months</td>
+                        <td>Intermediate</td>
+                    </tr>
+                    <tr>
+                        <td>🤖 Machine Learning</td>
+                        <td><span class="price">6,000</span></td>
+                        <td>7 Months</td>
+                        <td>Advanced</td>
+                    </tr>
+                    <tr>
+                        <td>🌐 Web Development Full Stack</td>
+                        <td><span class="price">5,400</span></td>
+                        <td>6 Months</td>
+                        <td>Intermediate</td>
+                    </tr>
+                    <tr>
+                        <td>🚀 AI Agent Engineering</td>
+                        <td><span class="price">8,800</span></td>
+                        <td>9 Months</td>
+                        <td>Advanced</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="max-width: 800px; margin: 2rem auto;">
+            <h3 style="font-size: 1.8rem; color: var(--secondary); margin-bottom: 1rem;">Payment Options</h3>
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="feature-card">
+                    <h3>💳 Full Payment</h3>
+                    <p>Pay the full programme fee upfront and start immediately</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📅 Installment Plans</h3>
+                    <p>Flexible payment plans subject to approval - 2-3 instalments</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎓 Group Discounts</h3>
+                    <p>10-15% discount for groups of 5 or more students</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🏢 Corporate Training</h3>
+                    <p>Custom pricing and packages for organizations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who Can Apply -->
+    <section style="background: white;">
+        <div class="section-header">
+            <h2>Who Can Apply</h2>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Students & Graduates</h3>
+                <p>Enhance your academic knowledge with practical skills</p>
+            </div>
+            <div class="feature-card">
+                <h3>Working Professionals</h3>
+                <p>Upskill or transition into tech careers</p>
+            </div>
+            <div class="feature-card">
+                <h3>Career Switchers</h3>
+                <p>Break into the technology industry</p>
+            </div>
+            <div class="feature-card">
+                <h3>Aspiring Entrepreneurs</h3>
+                <p>Build technical skills for your startup</p>
+            </div>
+        </div>
+        
+        <div style="max-width: 800px; margin: 3rem auto; background: #f0f8ff; padding: 2rem; border-radius: 12px; border-left: 4px solid var(--secondary);">
+            <h3 style="color: var(--secondary); margin-bottom: 1rem;">Entry Requirements</h3>
+            <ul style="list-style: none;">
+                <li style="padding: 0.5rem 0;">✓ Basic computer literacy</li>
+                <li style="padding: 0.5rem 0;">✓ Personal laptop (recommended)</li>
+                <li style="padding: 0.5rem 0;">✓ Willingness to learn and commit</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>Ready to start your tech journey? Contact us today!</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-details">
+                        <h4>Phone / WhatsApp</h4>
+                        <p>
+                            <a href="tel:+233201926457">0201926457</a><br>
+                            <a href="tel:+233547983235">0547983235</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p><a href="mailto:kellastechnology@gmail.com">kellastechnology@gmail.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h4>Location</h4>
+                        <p>Ghana</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3 style="margin-bottom: 1.5rem; color: var(--secondary);">Send us a Message</h3>
+                
+                <div class="form-message" id="formMessage"></div>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="programme">Programme of Interest</label>
+                        <select id="programme" name="programme">
+                            <option value="">-- Select Programme --</option>
+                            <option value="Python Programming">Python Programming</option>
+                            <option value="Data Analytics">Data Analytics (Excel & Power BI)</option>
+                            <option value="Backend Development">Backend Development & APIs</option>
+                            <option value="Machine Learning">Machine Learning with Python</option>
+                            <option value="AI Agent Engineering">AI Agent Engineering</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section style="background: white;">
+        <div class="section-header">
+            <h2>Partners & Donors</h2>
+            <p>We welcome partnerships to support skills development and youth empowerment</p>
+        </div>
+        
+        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="feature-card">
+                <h3>NGOs</h3>
+                <p>Collaborate on community development initiatives</p>
+            </div>
+            <div class="feature-card">
+                <h3>Corporate Organizations</h3>
+                <p>Partner for workforce development programs</p>
+            </div>
+            <div class="feature-card">
+                <h3>Donors & Sponsors</h3>
+                <p>Support scholarships and program expansion</p>
+            </div>
+            <div class="feature-card">
+                <h3>Community Initiatives</h3>
+                <p>Work together on local impact projects</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>KELLASTECH</h3>
+                <p>Practical AI, Data & Software Skills for the Real World</p>
+                <p style="margin-top: 1.5rem;">Building Ghana's tech future, one learner at a time.</p>
+                
+                <!-- Newsletter Subscription -->
+                <div style="margin-top: 2rem;">
+                    <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">Stay Updated</h4>
+                    <form id="newsletterForm" style="display: flex; gap: 0.5rem;">
+                        <input type="email" id="newsletter-email" placeholder="Your email" required
+                            style="flex: 1; padding: 0.7rem; border: 1px solid rgba(255,255,255,0.2); 
+                            background: rgba(255,255,255,0.1); color: white; border-radius: 6px;">
+                        <button type="submit" style="padding: 0.7rem 1.5rem; background: var(--primary); 
+                            color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div id="newsletter-message" style="margin-top: 0.5rem; font-size: 0.85rem; display: none;"></div>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#programmes">Programmes</a>
+                <a href="#fees">Fees & Payment</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Programmes</h3>
+                <a href="#programmes">Python Programming</a>
+                <a href="#programmes">Data Analytics</a>
+                <a href="#programmes">Backend Development</a>
+                <a href="#programmes">Machine Learning</a>
+                <a href="#programmes">AI Agent Engineering</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📱 0201926457 / 0547983235</p>
+                <p>✉️ kellastechnology@gmail.com</p>
+                <p>🌐 dev-kellatech.pantheonsite.io</p>
+                <p>📍 Ghana</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 KELLASTECH. All rights reserved. | Non-accredited skills development programme</p>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Widget -->
+    <button class="chatbot-toggle-btn" onclick="toggleChatbot()">💬</button>
+    <div class="chatbot-widget hidden" id="chatbot-widget">
+        <div class="chatbot-header">
+            <h3>🤖 AI Assistant</h3>
+            <button class="chatbot-close-btn" onclick="toggleChatbot()">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages"></div>
+        <div class="chatbot-input-area">
+            <input type="text" class="chatbot-input" id="chatbot-input" placeholder="Ask me anything..." />
+            <button class="chatbot-send-btn" onclick="sendChatbotMessage()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+        
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+            }
+        });
+        
+        // Contact Form Handling
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                programme: document.getElementById('programme').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            const messageDiv = document.getElementById('formMessage');
+            messageDiv.style.display = 'block';
+            messageDiv.className = 'form-message';
+            messageDiv.textContent = 'Sending message...';
+            
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    messageDiv.classList.add('success');
+                    messageDiv.textContent = 'Thank you! Your message has been sent successfully. We will get back to you soon.';
+                    document.getElementById('contactForm').reset();
+                } else {
+                    throw new Error(result.error || 'Failed to send message');
+                }
+            } catch (error) {
+                messageDiv.classList.add('error');
+                messageDiv.textContent = 'Sorry, there was an error sending your message. Please try again or contact us directly.';
+                console.error('Form submission error:', error);
+            }
+        });
+        
+        // Newsletter Subscription
+        document.getElementById('newsletterForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('newsletter-email').value;
+            const messageDiv = document.getElementById('newsletter-message');
+            
+            messageDiv.style.display = 'block';
+            messageDiv.textContent = 'Subscribing...';
+            messageDiv.style.color = 'rgba(255, 255, 255, 0.8)';
+            
+            try {
+                const response = await fetch('/api/newsletter', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    messageDiv.style.color = '#06D6A0';
+                    messageDiv.textContent = '✓ Successfully subscribed!';
+                    document.getElementById('newsletterForm').reset();
+                } else {
+                    throw new Error(result.error || 'Failed to subscribe');
+                }
+            } catch (error) {
+                messageDiv.style.color = '#ff6b6b';
+                messageDiv.textContent = error.message;
+            }
+        });
+    </script>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="modal-btn">Login</button>
+            </form>
+            <div class="modal-toggle">
+                Don't have an account? <button onclick="switchToSignup()">Sign Up</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Signup Link -->
+    <a href="signup.html" class="signup-link-btn">Sign Up</a>
+    
+    <script>
+        // Login/Signup Modal Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+            document.getElementById('signupModal').style.display = 'none';
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        
+        function openSignupModal() {
+            document.getElementById('signupModal').style.display = 'block';
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        
+        function closeSignupModal() {
+            document.getElementById('signupModal').style.display = 'none';
+        }
+        
+        function switchToLogin() {
+            closeSignupModal();
+            openLoginModal();
+        }
+        
+        function switchToSignup() {
+            closeLoginModal();
+            openSignupModal();
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            
+            if (event.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (event.target === signupModal) {
+                signupModal.style.display = 'none';
+            }
+        }
+        
+        // Handle form submissions
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            console.log('Login attempt:', { email, password });
+            alert('Login functionality will be implemented on the backend');
+            closeLoginModal();
+        });
+        
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            
+            if (password !== confirm) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            console.log('Signup attempt:', { name, email, password });
+            alert('Account creation will be implemented on the backend');
+            closeSignupModal();
+        });
+
+        // AI Chatbot Functions
+        let chatbotOpen = false;
+        const chatbotResponses = {
+            'hello': 'Hello! Welcome to KELLASTECH - Ghana\'s premier tech skills academy! 🎓 I\'m your AI guide here to help you explore our world-class programmes. What brings you here today?',
+            'hi': 'Hi there! 👋 Welcome to KELLASTECH! Ready to transform your tech career? What would you like to know?',
+            'help': 'I\'m here to help! 🤖\n\nI can tell you about:\n✨ Our 6 innovative programmes in AI, Data, Web, ML, Mobile & Cloud\n📋 Step-by-step enrolment guidance\n💰 Flexible pricing & payment plans\n📞 How to reach our team\n🎓 Curriculum details & outcomes\n🚀 Career opportunities after graduation\n\nWhat interests you most?',
+            'programmes': 'We offer 6 cutting-edge programmes designed for practical, real-world impact:\n\n📚 Python Programming - Master Python fundamentals\n📊 Data Analytics - Turn data into insights with SQL, Power BI & Python\n🌐 Web Development - Build modern web apps with HTML, CSS, JS, React\n🤖 Machine Learning - AI, neural networks & predictive models\n📱 Mobile App Development - Create iOS & Android apps\n☁️ Cloud Computing - AWS, Azure & infrastructure\n\nWhich programme interests you?',
+            'enroll': 'Great! Here\'s how to get started with KELLASTECH:\n\n1️⃣ Click "Get Started" on our homepage\n2️⃣ Complete the application form with your details\n3️⃣ Tell us your education background & goals\n4️⃣ Choose a payment plan that works for you\n5️⃣ Get approved & begin your learning journey!\n\nOur team reviews applications within 24-48 hours. Ready to apply?',
+            'python': 'Our Python Programming course covers:\n• Python basics & OOP concepts\n• Working with files & databases\n• Web scraping & automation\n• Real-world projects & practice\n• 3-4 months duration\n\nPerfect for beginners or those wanting to strengthen Python skills!',
+            'pricing': 'We believe in affordable, accessible tech education with flexible payment options:\n\n💳 Flexible Plans:\n• Monthly installments available\n• One-time payment discounts\n• Early-bird pricing for group enrolments\n\nVisit our Programmes page for specific pricing per course. Contact us at kellastechnology@gmail.com for custom plans!',
+            'contact': 'Get in touch with KELLASTECH anytime! 📞\n\n📧 Email: kellastechnology@gmail.com\n☎️ Phone: 0201926457 / 0547983235\n📍 Location: Ghana 🇬🇭\n\nWe\'re here to answer all your questions about programmes, enrolment, careers, and more!',
+            'about': 'About KELLASTECH:\n\nWe\'re Ghana\'s premier technology skills academy, dedicated to preparing the next generation of tech professionals. We offer:\n\n🎓 Practical, hands-on training\n🌍 Industry-relevant curriculum\n💼 Real-world projects\n🚀 Career support & mentorship\n🏆 Recognized certifications\n\nJoin hundreds of successful graduates transforming their careers!',
+            'ai': 'Explore our Machine Learning & AI Programme:\n\n🤖 Topics covered:\n• Machine Learning fundamentals\n• Neural networks & deep learning\n• Natural Language Processing (NLP)\n• Computer vision basics\n• Real portfolio projects\n\n4-6 months | Beginner to Advanced | Industry-ready skills!',
+            'data': 'Master Data Analytics with us:\n\n📊 You\'ll learn:\n• SQL for database management\n• Python for data processing\n• Power BI for visualization\n• Statistical analysis\n• Business intelligence\n• Real datasets & case studies\n\n3-4 months | Hands-on projects | In-demand skills!',
+            'web': 'Web Development Programme:\n\n🌐 Master modern web technologies:\n• HTML5, CSS3, JavaScript\n• React for dynamic interfaces\n• Backend (Node.js/Python)\n• Databases & APIs\n• Responsive design\n• Real portfolio projects\n\n4-5 months | Build like a pro | Launch your web career!',
+            'mobile': 'Mobile App Development:\n\n📱 Build apps for millions:\n• iOS development (Swift)\n• Android development (Kotlin)\n• Cross-platform solutions\n• App store deployment\n• User experience design\n• Real app projects\n\nStart your mobile dev journey with us!',
+            'cloud': 'Cloud Computing Programme:\n\n☁️ Master cloud technologies:\n• AWS fundamentals & services\n• Azure cloud platform\n• Infrastructure & DevOps\n• Cloud security\n• Deployment & scaling\n• Hands-on cloud labs\n\nBecome cloud-ready in 4 months!',
+            'apply': 'Ready to transform your career? 🚀\n\nClick the big "Get Started" button on this page to:\n✅ Submit your application\n✅ Choose your programme\n✅ Select payment options\n✅ Get approved quickly\n\nWe review applications within 24-48 hours. Let\'s get you started!',
+            'duration': 'Programme Durations:\n\n⏱️ Standard: 3-6 months depending on the course\n⚡ Intensive: Accelerated options available\n🕐 Part-time: Flexible scheduling for working professionals\n🎯 Self-paced: Some flexibility in learning schedule\n\nMost students can start earning within 6 months! Which works best for you?',
+            'requirements': 'Getting Started is Easy! 📚\n\nAll you need:\n✓ Basic computer literacy (email, browsing, typing)\n✓ Curiosity & willingness to learn\n✓ A computer/laptop\n✓ Internet connection\n✓ Commitment & dedication\n\nNO prior programming experience needed! We teach from the basics up. Thousands of non-tech backgrounds succeed here!',
+            'certificate': 'After Graduation - Your KELLASTECH Certificate:\n\n🏆 Benefits:\n✅ Industry-recognized certification\n✅ Verified digital badge\n✅ Portfolio of real projects\n✅ LinkedIn endorsements\n✅ Career support & job connections\n✅ Lifelong alumni network access\n\nOur certificates open doors to top companies in Ghana & Africa!',
+            'job': 'Career Success at KELLASTECH:\n\n💼 Our graduates work as:\n👨‍💻 Software Developers at tech companies\n📊 Data Analysts at financial institutions\n🤖 AI/ML Engineers at innovation hubs\n🌐 Web Developers at digital agencies\n☁️ Cloud Engineers at enterprise companies\n📱 Mobile Developers at app studios\n\nAverage salary growth: 40-60% after completion! Join our success stories!',
+            'learn': 'How We Teach at KELLASTECH:\n\n🎓 Learning approach:\n• Hands-on, project-based learning\n• Live mentoring sessions\n• Real-world case studies\n• Peer collaboration\n• Industry expert instructors\n• 1-on-1 support available\n\nWe don\'t just teach theory - we build professionals ready for work!',
+            'success': 'Success Stories ⭐\n\nOur graduates are transforming Ghana\'s tech landscape:\n• From zero to job offers in 6 months\n• Salary increases of 2-3x after completion\n• Building their own startups\n• Working for international companies\n• Mentoring the next generation\n\nYou could be next! Ready to start?',
+            'video': 'Check out our AI demo video above! 📹 It showcases the cutting-edge AI technologies you\'ll be learning in our programmes. See what\'s possible when you master modern tech!',
+            'payment': 'Payment Plans Made Easy! 💳\n\nWe understand budgets vary:\n• Monthly installments (no interest)\n• Pay in full for a discount\n• Group pricing available\n• Corporate training packages\n• Scholarship opportunities\n\nContact us to discuss a plan that fits your situation!',
+            'start': 'Let\'s Start Your Tech Journey! 🚀\n\n✨ Click "Get Started" to:\n1. Apply for your chosen programme\n2. Provide your background info\n3. Select payment option\n4. Get approved & begin learning\n\nYour success story starts here! Don\'t wait - the future is now! 🌟',
+            'default': 'Great question! 🤔 I\'m your KELLASTECH AI guide. I can help with:\n\n📚 Programme details (Python, Data, Web, AI, Mobile, Cloud)\n💰 Pricing & payment options\n📋 Enrolment process\n📞 How to contact us\n🏆 Career outcomes\n🎓 What to expect\n\nTry asking about "programmes", "enroll", "pricing", "careers", or "contact"!'
+        };
+
+        function toggleChatbot() {
+            const widget = document.getElementById('chatbot-widget');
+            widget.classList.toggle('hidden');
+            chatbotOpen = !chatbotOpen;
+            
+            // Focus input when opening
+            if (chatbotOpen) {
+                setTimeout(() => {
+                    document.getElementById('chatbot-input').focus();
+                }, 200);
+            }
+        }
+
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbot-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatbotMessage(message, 'user');
+            input.value = '';
+            
+            // Simulate bot response with delay
+            setTimeout(() => {
+                const response = getChatbotResponse(message);
+                addChatbotMessage(response, 'bot');
+            }, 500);
+        }
+
+        function addChatbotMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatbot-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = text;
+            
+            messageDiv.appendChild(contentDiv);
+            messagesContainer.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function getChatbotResponse(userInput) {
+            const input = userInput.toLowerCase().trim();
+            
+            // Check for keyword matches
+            for (const [key, response] of Object.entries(chatbotResponses)) {
+                if (input.includes(key)) {
+                    return response;
+                }
+            }
+            
+            // Default response
+            return chatbotResponses.default;
+        }
+
+        // Allow Enter key to send message
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('chatbot-input');
+            if (input) {
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        sendChatbotMessage();
+                    }
+                });
+            }
+        });
+
+        // Initial greeting
+        setTimeout(() => {
+            if (document.getElementById('chatbot-messages').children.length === 0) {
+                addChatbotMessage('Hi! 👋 Welcome to KELLASTECH! I\'m your AI assistant. Ask me anything about our programmes, enrolment, or how we can help you start your tech journey!', 'bot');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

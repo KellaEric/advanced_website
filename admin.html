@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - KELLASTECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --text: #2D3142;
+            --success: #06D6A0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Archivo', -apple-system, sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #004E89 0%, #1A659E 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .stat-card h3 {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--secondary);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-family: 'Archivo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .tab:hover {
+            color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .data-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .data-card-header {
+            background: var(--secondary);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .data-card-header h2 {
+            font-size: 1.3rem;
+        }
+        
+        .refresh-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Archivo', sans-serif;
+            transition: background 0.3s;
+        }
+        
+        .refresh-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--dark);
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-new {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-pending {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-contacted {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .action-btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Archivo', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-approve {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-approve:hover {
+            background: #05c794;
+        }
+        
+        .btn-contact {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-contact:hover {
+            background: #003d6e;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #999;
+        }
+        
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+        
+        .export-btn {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+        
+        .export-btn:hover {
+            background: #e0a801;
+        }
+
+        /* AI Chatbot Styles */
+        .chatbot-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 40px rgba(0,0,0,0.16);
+            display: flex;
+            flex-direction: column;
+            font-family: 'Archivo', sans-serif;
+            z-index: 9999;
+            transition: all 0.3s ease;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chatbot-widget.hidden {
+            transform: translateY(400px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1A659E 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            font-size: 1rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chatbot-close-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .chatbot-close-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .chatbot-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 0.7rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.bot .message-content {
+            background: #f0f0f0;
+            color: #333;
+            border-radius: 12px 12px 12px 0;
+        }
+
+        .message.user .message-content {
+            background: var(--primary);
+            color: white;
+            border-radius: 12px 12px 0 12px;
+        }
+
+        .chatbot-input-area {
+            padding: 1rem;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 0.7rem;
+            font-family: 'Archivo', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .chatbot-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .chatbot-send-btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-send-btn:hover {
+            background: #E55A2B;
+            transform: translateY(-2px);
+        }
+
+        .chatbot-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, #E55A2B 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255,107,53,0.4);
+            transition: all 0.3s;
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 7px 25px rgba(255,107,53,0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .chatbot-widget {
+                width: 100%;
+                height: 100vh;
+                right: 0;
+                bottom: 0;
+                border-radius: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                text-align: left;
+            }
+            
+            .data-card-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+
+        /* Analytics Charts Styles */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .chart-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .analytics-section {
+            margin-bottom: 3rem;
+        }
+
+        .analytics-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 1rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1A659E 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .metric-card h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .metric-change {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>KELLASTECH Admin Dashboard</h1>
+                    <p>Manage applications, contacts, and subscriptions</p>
+                </div>
+                <button onclick="logout()" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 0.7rem 1.5rem; border-radius: 6px; cursor: pointer; font-family: 'Archivo', sans-serif; font-weight: 600;">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <div class="number" id="stat-students">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Applications</h3>
+                <div class="number" id="stat-applications">0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--success);">
+                <h3>Pending Applications</h3>
+                <div class="number" id="stat-pending">0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--accent);">
+                <h3>Contact Submissions</h3>
+                <div class="number" id="stat-contacts">0</div>
+            </div>
+        </div>
+
+        <!-- Advanced Analytics Section -->
+        <div class="analytics-section">
+            <div class="analytics-title">📊 Advanced Analytics & Insights</div>
+            
+            <!-- Key Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h4>Active Students</h4>
+                    <div class="metric-value" id="metric-active">0</div>
+                    <div class="metric-change" id="metric-active-change">↑ Updated</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Approval Rate</h4>
+                    <div class="metric-value" id="metric-approval">0%</div>
+                    <div class="metric-change">of applications</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Newsletter Subscribers</h4>
+                    <div class="metric-value" id="metric-newsletter">0</div>
+                    <div class="metric-change">engaged users</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Conversion Rate</h4>
+                    <div class="metric-value" id="metric-conversion">0%</div>
+                    <div class="metric-change">contact to app</div>
+                </div>
+                <div class="metric-card" style="background: linear-gradient(135deg, #06D6A0 0%, #04a876 100%);">
+                    <h4>Total Revenue</h4>
+                    <div class="metric-value" id="metric-revenue">GHS 0</div>
+                    <div class="metric-change" id="metric-revenue-change">from payments</div>
+                </div>
+                <div class="metric-card" style="background: linear-gradient(135deg, #F7B801 0%, #d49a00 100%);">
+                    <h4>Pending Payments</h4>
+                    <div class="metric-value" id="metric-pending-payments">0</div>
+                    <div class="metric-change">awaiting verification</div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <!-- Programme Enrollment Chart -->
+                <div class="chart-card">
+                    <h3>📚 Enrollment by Programme</h3>
+                    <div class="chart-container">
+                        <canvas id="programmeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Application Status Distribution -->
+                <div class="chart-card">
+                    <h3>📋 Application Status</h3>
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Student Status Distribution -->
+                <div class="chart-card">
+                    <h3>👥 Student Status</h3>
+                    <div class="chart-container">
+                        <canvas id="studentStatusChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Monthly Signups -->
+                <div class="chart-card">
+                    <h3>📈 Monthly Signups</h3>
+                    <div class="chart-container">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Education Level Distribution -->
+                <div class="chart-card">
+                    <h3>🎓 Education Levels</h3>
+                    <div class="chart-container">
+                        <canvas id="educationChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Device Ownership -->
+                <div class="chart-card">
+                    <h3>💻 Laptop Ownership</h3>
+                    <div class="chart-container">
+                        <canvas id="laptopChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Student Activity Line Chart -->
+                <div class="chart-card">
+                    <h3>📈 Student Activity Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="activityLineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Active vs Inactive Distribution -->
+                <div class="chart-card">
+                    <h3>✨ Active vs Inactive Members</h3>
+                    <div class="chart-container">
+                        <canvas id="activeInactiveChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Student Engagement Distribution -->
+                <div class="chart-card">
+                    <h3>🎯 Engagement Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Login Activity Chart -->
+                <div class="chart-card">
+                    <h3>🔐 Member Activity Status</h3>
+                    <div class="chart-container">
+                        <canvas id="memberActivityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Payment Status Chart -->
+                <div class="chart-card">
+                    <h3>💳 Payment Status Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="paymentStatusChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Revenue by Programme Chart -->
+                <div class="chart-card">
+                    <h3>💰 Revenue by Programme</h3>
+                    <div class="chart-container">
+                        <canvas id="revenueByProgrammeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('students')">Students</button>
+            <button class="tab" onclick="switchTab('applications')">Applications</button>
+            <button class="tab" onclick="switchTab('contacts')">Contact Submissions</button>
+            <button class="tab" onclick="switchTab('newsletters')">Newsletter Subscribers</button>
+            <button class="tab" onclick="switchTab('payments')">Payments</button>
+        </div>
+        
+        <!-- Students Tab -->
+        <div id="students-tab" class="tab-content active">
+            <div class="data-card">
+                <div class="data-card-header">
+                    <h2>Registered Students</h2>
+                    <div>
+                        <button class="export-btn" onclick="exportData('students')">Export CSV</button>
+                        <button class="refresh-btn" onclick="loadStudents()">Refresh</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <div id="students-loading" class="loading">Loading students...</div>
+                    <div id="students-content"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Applications Tab -->
+        <div id="applications-tab" class="tab-content">
+            <div class="data-card">
+                <div class="data-card-header">
+                    <h2>Programme Applications</h2>
+                    <div>
+                        <button class="export-btn" onclick="exportData('applications')">Export CSV</button>
+                        <button class="refresh-btn" onclick="loadApplications()">Refresh</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <div id="applications-loading" class="loading">Loading applications...</div>
+                    <div id="applications-content"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contacts Tab -->
+        <div id="contacts-tab" class="tab-content">
+            <div class="data-card">
+                <div class="data-card-header">
+                    <h2>Contact Form Submissions</h2>
+                    <div>
+                        <button class="export-btn" onclick="exportData('contacts')">Export CSV</button>
+                        <button class="refresh-btn" onclick="loadContacts()">Refresh</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <div id="contacts-loading" class="loading">Loading contacts...</div>
+                    <div id="contacts-content"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Newsletters Tab -->
+        <div id="newsletters-tab" class="tab-content">
+            <div class="data-card">
+                <div class="data-card-header">
+                    <h2>Newsletter Subscriptions</h2>
+                    <div>
+                        <button class="export-btn" onclick="exportData('newsletters')">Export CSV</button>
+                        <button class="refresh-btn" onclick="loadNewsletters()">Refresh</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <div id="newsletters-loading" class="loading">Loading subscribers...</div>
+                    <div id="newsletters-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payments Tab -->
+        <div id="payments-tab" class="tab-content">
+            <div class="data-card">
+                <div class="data-card-header">
+                    <h2>Payment Records</h2>
+                    <div>
+                        <button class="export-btn" onclick="exportData('payments')">Export CSV</button>
+                        <button class="refresh-btn" onclick="loadPayments()">Refresh</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <div id="payments-loading" class="loading">Loading payment records...</div>
+                    <div id="payments-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Widget -->
+    <button class="chatbot-toggle-btn" onclick="toggleChatbot()">💬</button>
+    <div class="chatbot-widget hidden" id="chatbot-widget">
+        <div class="chatbot-header">
+            <h3>🤖 AI Assistant</h3>
+            <button class="chatbot-close-btn" onclick="toggleChatbot()">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages"></div>
+        <div class="chatbot-input-area">
+            <input type="text" class="chatbot-input" id="chatbot-input" placeholder="Ask me anything..." />
+            <button class="chatbot-send-btn" onclick="sendChatbotMessage()">➤</button>
+        </div>
+    </div>
+    
+    <script>
+        let applicationsData = [];
+        let contactsData = [];
+        let newslettersData = [];
+        let studentsData = [];
+        let chartsInstance = {};
+        
+        // Color palette for charts
+        const chartColors = {
+            primary: '#FF6B35',
+            secondary: '#004E89',
+            success: '#06D6A0',
+            warning: '#F7B801',
+            danger: '#E63946',
+            info: '#1A659E'
+        };
+        
+        // Check authentication on page load
+        function checkAuth() {
+            const token = localStorage.getItem('kellastech_token');
+            const user = JSON.parse(localStorage.getItem('kellastech_user') || '{}');
+            
+            if (!token || user.role !== 'admin') {
+                alert('Admin access required. Please login.');
+                window.location.href = 'http://localhost:3000/login.html';
+                return false;
+            }
+            return true;
+        }
+        
+        // Get auth headers
+        function getAuthHeaders() {
+            const token = localStorage.getItem('kellastech_token');
+            return {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            };
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('kellastech_token');
+            localStorage.removeItem('kellastech_user');
+            window.location.href = 'http://localhost:3000/login.html';
+        }
+        
+        // Load statistics on page load
+        async function loadStats() {
+            try {
+                // Get students count
+                const studentsRes = await fetch('/api/admin/students', {
+                    headers: getAuthHeaders()
+                });
+                const studentsDataRes = await studentsRes.json();
+                if (studentsDataRes.success) {
+                    document.getElementById('stat-students').textContent = studentsDataRes.count;
+                }
+                
+                // Get other stats
+                const response = await fetch('/api/admin/stats');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('stat-applications').textContent = data.stats.applications;
+                    document.getElementById('stat-pending').textContent = data.stats.pending_applications;
+                    document.getElementById('stat-contacts').textContent = data.stats.contacts;
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Calculate and update advanced metrics
+        async function updateAnalytics() {
+            try {
+                // Fetch all data
+                const [studentsRes, appsRes, contactsRes, newslettersRes, paymentsRes] = await Promise.all([
+                    fetch('/api/admin/students', { headers: getAuthHeaders() }),
+                    fetch('/api/admin/applications'),
+                    fetch('/api/admin/contacts'),
+                    fetch('/api/admin/newsletters'),
+                    fetch('/api/admin/payments', { headers: getAuthHeaders() })
+                ]);
+
+                const studentsResult = await studentsRes.json();
+                const appsResult = await appsRes.json();
+                const contactsResult = await contactsRes.json();
+                const newslettersResult = await newslettersRes.json();
+                const paymentsResult = await paymentsRes.json();
+
+                if (studentsResult.success) {
+                    studentsData = studentsResult.data;
+                }
+                if (appsResult.success) {
+                    applicationsData = appsResult.data;
+                }
+                if (contactsResult.success) {
+                    contactsData = contactsResult.data;
+                }
+                if (newslettersResult.success) {
+                    newslettersData = newslettersResult.data;
+                }
+                if (paymentsResult.success) {
+                    paymentsData = paymentsResult.data || [];
+                }
+
+                // Update metrics
+                updateMetrics();
+                
+                // Render charts
+                renderCharts();
+            } catch (error) {
+                console.error('Error updating analytics:', error);
+            }
+        }
+
+        // Update key metrics
+        function updateMetrics() {
+            // Active students
+            const activeStudents = studentsData.filter(s => s.status === 'active').length;
+            document.getElementById('metric-active').textContent = activeStudents;
+
+            // Approval rate
+            const approvedApps = applicationsData.filter(a => a.status === 'approved').length;
+            const approvalRate = applicationsData.length > 0 
+                ? Math.round((approvedApps / applicationsData.length) * 100) 
+                : 0;
+            document.getElementById('metric-approval').textContent = approvalRate + '%';
+
+            // Newsletter subscribers
+            document.getElementById('metric-newsletter').textContent = newslettersData.length;
+
+            // Conversion rate (contacts to applications)
+            const conversion = contactsData.length > 0
+                ? Math.round((applicationsData.length / contactsData.length) * 100)
+                : 0;
+            document.getElementById('metric-conversion').textContent = conversion + '%';
+
+            // Payment metrics
+            if (paymentsData && paymentsData.length > 0) {
+                const totalRevenue = paymentsData
+                    .filter(p => p.status === 'completed')
+                    .reduce((sum, p) => sum + parseFloat(p.amount || 0), 0);
+                document.getElementById('metric-revenue').textContent = 'GHS ' + totalRevenue.toFixed(2);
+
+                const pendingPayments = paymentsData.filter(p => p.status === 'pending').length;
+                document.getElementById('metric-pending-payments').textContent = pendingPayments;
+            }
+        }
+
+        // Render all charts
+        function renderCharts() {
+            renderProgrammeChart();
+            renderStatusChart();
+            renderStudentStatusChart();
+            renderMonthlyChart();
+            renderEducationChart();
+            renderLaptopChart();
+            renderActivityLineChart();
+            renderActiveInactiveChart();
+            renderEngagementChart();
+            renderMemberActivityChart();
+            renderPaymentStatusChart();
+            renderRevenueByProgrammeChart();
+        }
+
+        // Programme Enrollment Chart
+        function renderProgrammeChart() {
+            const programmes = {};
+            studentsData.forEach(student => {
+                programmes[student.programme] = (programmes[student.programme] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('programmeChart');
+            if (chartsInstance.programme) {
+                chartsInstance.programme.destroy();
+            }
+
+            chartsInstance.programme = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(programmes),
+                    datasets: [{
+                        label: 'Students Enrolled',
+                        data: Object.values(programmes),
+                        backgroundColor: [
+                            chartColors.primary,
+                            chartColors.secondary,
+                            chartColors.success,
+                            chartColors.warning,
+                            chartColors.info,
+                            chartColors.danger
+                        ],
+                        borderRadius: 5,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Application Status Chart
+        function renderStatusChart() {
+            const statuses = {};
+            applicationsData.forEach(app => {
+                statuses[app.status] = (statuses[app.status] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('statusChart');
+            if (chartsInstance.status) {
+                chartsInstance.status.destroy();
+            }
+
+            chartsInstance.status = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(statuses).map(s => s.charAt(0).toUpperCase() + s.slice(1)),
+                    datasets: [{
+                        data: Object.values(statuses),
+                        backgroundColor: [
+                            chartColors.success,
+                            chartColors.warning,
+                            chartColors.danger,
+                            chartColors.secondary
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // Student Status Chart
+        function renderStudentStatusChart() {
+            const statuses = {};
+            studentsData.forEach(student => {
+                statuses[student.status] = (statuses[student.status] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('studentStatusChart');
+            if (chartsInstance.studentStatus) {
+                chartsInstance.studentStatus.destroy();
+            }
+
+            chartsInstance.studentStatus = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(statuses).map(s => s.charAt(0).toUpperCase() + s.slice(1)),
+                    datasets: [{
+                        data: Object.values(statuses),
+                        backgroundColor: [
+                            chartColors.success,
+                            chartColors.danger,
+                            chartColors.warning
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // Monthly Signups Chart
+        function renderMonthlyChart() {
+            const monthlyData = {};
+            studentsData.forEach(student => {
+                const date = new Date(student.enrollment_date);
+                const monthYear = date.toLocaleString('default', { month: 'short', year: 'numeric' });
+                monthlyData[monthYear] = (monthlyData[monthYear] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('monthlyChart');
+            if (chartsInstance.monthly) {
+                chartsInstance.monthly.destroy();
+            }
+
+            chartsInstance.monthly = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: Object.keys(monthlyData),
+                    datasets: [{
+                        label: 'New Signups',
+                        data: Object.values(monthlyData),
+                        borderColor: chartColors.primary,
+                        backgroundColor: 'rgba(255,107,53,0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: chartColors.primary,
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Education Level Chart
+        function renderEducationChart() {
+            const education = {};
+            applicationsData.forEach(app => {
+                const level = app.education_level || 'Not Specified';
+                education[level] = (education[level] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('educationChart');
+            if (chartsInstance.education) {
+                chartsInstance.education.destroy();
+            }
+
+            chartsInstance.education = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(education),
+                    datasets: [{
+                        label: 'Applicants',
+                        data: Object.values(education),
+                        backgroundColor: chartColors.secondary,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Laptop Ownership Chart
+        function renderLaptopChart() {
+            const laptop = {};
+            applicationsData.forEach(app => {
+                const hasLaptop = app.laptop_available || 'Unknown';
+                laptop[hasLaptop] = (laptop[hasLaptop] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('laptopChart');
+            if (chartsInstance.laptop) {
+                chartsInstance.laptop.destroy();
+            }
+
+            chartsInstance.laptop = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(laptop),
+                    datasets: [{
+                        data: Object.values(laptop),
+                        backgroundColor: [
+                            chartColors.success,
+                            chartColors.danger
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // Student Activity Line Chart
+        function renderActivityLineChart() {
+            const activityData = {};
+            studentsData.forEach(student => {
+                const date = new Date(student.last_login);
+                const dayMonth = date.toLocaleDateString('default', { day: 'numeric', month: 'short' });
+                activityData[dayMonth] = (activityData[dayMonth] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('activityLineChart');
+            if (chartsInstance.activityLine) {
+                chartsInstance.activityLine.destroy();
+            }
+
+            chartsInstance.activityLine = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: Object.keys(activityData),
+                    datasets: [{
+                        label: 'Active Students',
+                        data: Object.values(activityData),
+                        borderColor: chartColors.success,
+                        backgroundColor: 'rgba(6,214,160,0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: chartColors.success,
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: true, position: 'top' }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Active vs Inactive Members Chart
+        function renderActiveInactiveChart() {
+            const activeCount = studentsData.filter(s => s.status === 'active').length;
+            const inactiveCount = studentsData.filter(s => s.status === 'suspended').length;
+
+            const ctx = document.getElementById('activeInactiveChart');
+            if (chartsInstance.activeInactive) {
+                chartsInstance.activeInactive.destroy();
+            }
+
+            chartsInstance.activeInactive = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['🟢 Active Members', '🔴 Inactive Members'],
+                    datasets: [{
+                        data: [activeCount, inactiveCount],
+                        backgroundColor: [
+                            'rgba(6, 214, 160, 0.8)',
+                            'rgba(230, 57, 70, 0.8)'
+                        ],
+                        borderColor: [
+                            chartColors.success,
+                            chartColors.danger
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 12, weight: 600 },
+                                padding: 15
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Student Engagement Distribution
+        function renderEngagementChart() {
+            const enrolmentsByDate = {};
+            studentsData.forEach(student => {
+                const date = new Date(student.enrollment_date);
+                const monthYear = date.toLocaleString('default', { month: 'short', year: '2-digit' });
+                enrolmentsByDate[monthYear] = (enrolmentsByDate[monthYear] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('engagementChart');
+            if (chartsInstance.engagement) {
+                chartsInstance.engagement.destroy();
+            }
+
+            chartsInstance.engagement = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(enrolmentsByDate),
+                    datasets: [{
+                        label: 'New Enrolments',
+                        data: Object.values(enrolmentsByDate),
+                        backgroundColor: [
+                            chartColors.primary,
+                            chartColors.accent,
+                            chartColors.secondary,
+                            chartColors.success
+                        ],
+                        borderRadius: 5,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Member Activity Status Chart
+        function renderMemberActivityChart() {
+            const recentLogins = studentsData.filter(s => {
+                if (!s.last_login) return false;
+                const lastLogin = new Date(s.last_login);
+                const daysSince = (Date.now() - lastLogin) / (1000 * 60 * 60 * 24);
+                return daysSince <= 7;
+            }).length;
+
+            const weekOldLogins = studentsData.filter(s => {
+                if (!s.last_login) return false;
+                const lastLogin = new Date(s.last_login);
+                const daysSince = (Date.now() - lastLogin) / (1000 * 60 * 60 * 24);
+                return daysSince > 7 && daysSince <= 30;
+            }).length;
+
+            const neverLogged = studentsData.filter(s => !s.last_login).length;
+
+            const ctx = document.getElementById('memberActivityChart');
+            if (chartsInstance.memberActivity) {
+                chartsInstance.memberActivity.destroy();
+            }
+
+            chartsInstance.memberActivity = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['🟢 Active (Last 7 days)', '🟡 Moderate (7-30 days)', '🔴 Inactive (Never)'],
+                    datasets: [{
+                        data: [recentLogins, weekOldLogins, neverLogged],
+                        backgroundColor: [
+                            'rgba(6, 214, 160, 0.8)',
+                            'rgba(247, 184, 1, 0.8)',
+                            'rgba(230, 57, 70, 0.8)'
+                        ],
+                        borderColor: [
+                            chartColors.success,
+                            chartColors.accent,
+                            chartColors.danger
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 11, weight: 600 },
+                                padding: 15
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Payment Status Chart
+        function renderPaymentStatusChart() {
+            const statuses = {};
+            if (paymentsData && paymentsData.length > 0) {
+                paymentsData.forEach(payment => {
+                    const status = payment.status || 'unknown';
+                    statuses[status] = (statuses[status] || 0) + 1;
+                });
+            }
+
+            const ctx = document.getElementById('paymentStatusChart');
+            if (chartsInstance.paymentStatus) {
+                chartsInstance.paymentStatus.destroy();
+            }
+
+            chartsInstance.paymentStatus = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(statuses).map(s => s.charAt(0).toUpperCase() + s.slice(1)),
+                    datasets: [{
+                        data: Object.values(statuses),
+                        backgroundColor: [
+                            chartColors.success,
+                            chartColors.warning,
+                            chartColors.danger,
+                            chartColors.info
+                        ],
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 11, weight: 600 },
+                                padding: 15
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Revenue by Programme Chart
+        function renderRevenueByProgrammeChart() {
+            const revenue = {};
+            if (paymentsData && paymentsData.length > 0) {
+                paymentsData.forEach(payment => {
+                    if (payment.status === 'completed') {
+                        const prog = payment.programme || 'Unknown';
+                        revenue[prog] = (revenue[prog] || 0) + parseFloat(payment.amount || 0);
+                    }
+                });
+            }
+
+            const ctx = document.getElementById('revenueByProgrammeChart');
+            if (chartsInstance.revenueByProgramme) {
+                chartsInstance.revenueByProgramme.destroy();
+            }
+
+            chartsInstance.revenueByProgramme = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(revenue),
+                    datasets: [{
+                        label: 'Revenue (GHS)',
+                        data: Object.values(revenue),
+                        backgroundColor: [
+                            chartColors.primary,
+                            chartColors.secondary,
+                            chartColors.success,
+                            chartColors.warning,
+                            chartColors.info,
+                            chartColors.danger
+                        ],
+                        borderRadius: 5,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        }
+                    }
+                }
+            });
+        }
+        
+        
+        // Load students
+        async function loadStudents() {
+            const loadingEl = document.getElementById('students-loading');
+            const contentEl = document.getElementById('students-content');
+            
+            loadingEl.style.display = 'block';
+            contentEl.innerHTML = '';
+            
+            try {
+                const response = await fetch('/api/admin/students', {
+                    headers: getAuthHeaders()
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    studentsData = data.data;
+                    
+                    if (data.data.length === 0) {
+                        contentEl.innerHTML = '<div class="empty-state"><p>No students registered yet</p></div>';
+                    } else {
+                        let html = '<table><thead><tr>';
+                        html += '<th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Programme</th>';
+                        html += '<th>Status</th><th>Enrolled</th><th>Last Login</th><th>Actions</th>';
+                        html += '</tr></thead><tbody>';
+                        
+                        data.data.forEach(student => {
+                            const enrollDate = new Date(student.enrollment_date).toLocaleDateString();
+                            const lastLogin = student.last_login ? new Date(student.last_login).toLocaleDateString() : 'Never';
+                            const fullName = `${student.first_name} ${student.last_name}`;
+                            
+                            html += `<tr>
+                                <td>#${student.id}</td>
+                                <td>${fullName}</td>
+                                <td>${student.email}</td>
+                                <td>${student.phone}</td>
+                                <td>${student.programme}</td>
+                                <td><span class="status-badge status-${student.status}">${student.status}</span></td>
+                                <td>${enrollDate}</td>
+                                <td>${lastLogin}</td>
+                                <td>
+                                    <button class="action-btn btn-contact" onclick="updateUserStatus(${student.id}, '${student.status === 'active' ? 'suspended' : 'active'}')">
+                                        ${student.status === 'active' ? 'Suspend' : 'Activate'}
+                                    </button>
+                                </td>
+                            </tr>`;
+                        });
+                        
+                        html += '</tbody></table>';
+                        contentEl.innerHTML = html;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading students:', error);
+                contentEl.innerHTML = '<div class="empty-state"><p>Error loading students. Please refresh.</p></div>';
+            } finally {
+                loadingEl.style.display = 'none';
+            }
+        }
+        
+        // Update user status
+        async function updateUserStatus(id, status) {
+            if (!confirm(`Are you sure you want to ${status} this user?`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/admin/users/${id}/status`, {
+                    method: 'PUT',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ status })
+                });
+                
+                if (response.ok) {
+                    alert('User status updated successfully!');
+                    loadStudents();
+                    loadStats();
+                } else {
+                    const result = await response.json();
+                    alert(result.error || 'Failed to update status');
+                }
+            } catch (error) {
+                console.error('Error updating status:', error);
+                alert('Error updating status');
+            }
+        }
+        
+        // Load statistics on page load
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/admin/stats');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('stat-applications').textContent = data.stats.applications;
+                    document.getElementById('stat-pending').textContent = data.stats.pending_applications;
+                    document.getElementById('stat-contacts').textContent = data.stats.contacts;
+                    document.getElementById('stat-newsletters').textContent = data.stats.newsletters;
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        
+        // Load applications
+        async function loadApplications() {
+            const loadingEl = document.getElementById('applications-loading');
+            const contentEl = document.getElementById('applications-content');
+            
+            loadingEl.style.display = 'block';
+            contentEl.innerHTML = '';
+            
+            try {
+                const response = await fetch('/api/admin/applications');
+                const data = await response.json();
+                
+                if (data.success) {
+                    applicationsData = data.data;
+                    
+                    if (data.data.length === 0) {
+                        contentEl.innerHTML = '<div class="empty-state"><p>No applications yet</p></div>';
+                    } else {
+                        let html = '<table><thead><tr>';
+                        html += '<th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Programme</th>';
+                        html += '<th>Education</th><th>Laptop</th><th>Payment</th><th>Status</th><th>Date</th><th>Actions</th>';
+                        html += '</tr></thead><tbody>';
+                        
+                        data.data.forEach(app => {
+                            const date = new Date(app.timestamp).toLocaleDateString();
+                            html += `<tr>
+                                <td>#${app.id}</td>
+                                <td>${app.full_name}</td>
+                                <td>${app.email}</td>
+                                <td>${app.phone}</td>
+                                <td>${app.programme}</td>
+                                <td>${app.education_level || 'N/A'}</td>
+                                <td>${app.laptop_available}</td>
+                                <td>${app.payment_option}</td>
+                                <td><span class="status-badge status-${app.status}">${app.status}</span></td>
+                                <td>${date}</td>
+                                <td>
+                                    <button class="action-btn btn-approve" onclick="updateStatus(${app.id}, 'approved')">Approve</button>
+                                </td>
+                            </tr>`;
+                        });
+                        
+                        html += '</tbody></table>';
+                        contentEl.innerHTML = html;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading applications:', error);
+                contentEl.innerHTML = '<div class="empty-state"><p>Error loading applications</p></div>';
+            } finally {
+                loadingEl.style.display = 'none';
+            }
+        }
+        
+        // Load contacts
+        async function loadContacts() {
+            const loadingEl = document.getElementById('contacts-loading');
+            const contentEl = document.getElementById('contacts-content');
+            
+            loadingEl.style.display = 'block';
+            contentEl.innerHTML = '';
+            
+            try {
+                const response = await fetch('/api/admin/contacts');
+                const data = await response.json();
+                
+                if (data.success) {
+                    contactsData = data.data;
+                    
+                    if (data.data.length === 0) {
+                        contentEl.innerHTML = '<div class="empty-state"><p>No contact submissions yet</p></div>';
+                    } else {
+                        let html = '<table><thead><tr>';
+                        html += '<th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Programme</th><th>Message</th><th>Status</th><th>Date</th>';
+                        html += '</tr></thead><tbody>';
+                        
+                        data.data.forEach(contact => {
+                            const date = new Date(contact.timestamp).toLocaleDateString();
+                            html += `<tr>
+                                <td>#${contact.id}</td>
+                                <td>${contact.name}</td>
+                                <td>${contact.email}</td>
+                                <td>${contact.phone}</td>
+                                <td>${contact.programme}</td>
+                                <td style="max-width: 300px;">${contact.message}</td>
+                                <td><span class="status-badge status-${contact.status}">${contact.status}</span></td>
+                                <td>${date}</td>
+                            </tr>`;
+                        });
+                        
+                        html += '</tbody></table>';
+                        contentEl.innerHTML = html;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading contacts:', error);
+                contentEl.innerHTML = '<div class="empty-state"><p>Error loading contacts</p></div>';
+            } finally {
+                loadingEl.style.display = 'none';
+            }
+        }
+        
+        // Load newsletters
+        async function loadNewsletters() {
+            const loadingEl = document.getElementById('newsletters-loading');
+            const contentEl = document.getElementById('newsletters-content');
+            
+            loadingEl.style.display = 'block';
+            contentEl.innerHTML = '';
+            
+            try {
+                const response = await fetch('/api/admin/newsletters');
+                const data = await response.json();
+                
+                if (data.success) {
+                    newslettersData = data.data;
+                    
+                    if (data.data.length === 0) {
+                        contentEl.innerHTML = '<div class="empty-state"><p>No newsletter subscribers yet</p></div>';
+                    } else {
+                        let html = '<table><thead><tr>';
+                        html += '<th>ID</th><th>Email</th><th>Name</th><th>Status</th><th>Subscribed Date</th>';
+                        html += '</tr></thead><tbody>';
+                        
+                        data.data.forEach(sub => {
+                            const date = new Date(sub.timestamp).toLocaleDateString();
+                            html += `<tr>
+                                <td>#${sub.id}</td>
+                                <td>${sub.email}</td>
+                                <td>${sub.name || 'N/A'}</td>
+                                <td><span class="status-badge status-${sub.status}">${sub.status}</span></td>
+                                <td>${date}</td>
+                            </tr>`;
+                        });
+                        
+                        html += '</tbody></table>';
+                        contentEl.innerHTML = html;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading newsletters:', error);
+                contentEl.innerHTML = '<div class="empty-state"><p>Error loading subscriptions</p></div>';
+            } finally {
+                loadingEl.style.display = 'none';
+            }
+        }
+        
+        // Load payments
+        let paymentsData = [];
+        async function loadPayments() {
+            const loadingEl = document.getElementById('payments-loading');
+            const contentEl = document.getElementById('payments-content');
+            
+            loadingEl.style.display = 'block';
+            contentEl.innerHTML = '';
+            
+            try {
+                const response = await fetch('/api/admin/payments', {
+                    headers: getAuthHeaders()
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    paymentsData = data.data || [];
+                    
+                    if (!paymentsData || paymentsData.length === 0) {
+                        contentEl.innerHTML = '<div class="empty-state"><p>No payment records yet</p></div>';
+                    } else {
+                        let html = '<table><thead><tr>';
+                        html += '<th>Transaction ID</th><th>Student Name</th><th>Email</th><th>Programme</th><th>Amount (GHS)</th><th>Payment Method</th><th>Status</th><th>Date</th>';
+                        html += '</tr></thead><tbody>';
+                        
+                        paymentsData.forEach(payment => {
+                            const date = new Date(payment.created_at || payment.timestamp).toLocaleDateString();
+                            const statusClass = payment.status === 'completed' ? 'success' : payment.status === 'pending' ? 'warning' : 'danger';
+                            html += `<tr>
+                                <td>#${payment.transaction_id || payment.id}</td>\n                                <td>${payment.first_name ? payment.first_name + ' ' + (payment.last_name || '') : 'N/A'}</td>\n                                <td>${payment.email || 'N/A'}</td>\n                                <td>${payment.programme || 'N/A'}</td>\n                                <td>${payment.amount ? parseFloat(payment.amount).toFixed(2) : '0.00'}</td>\n                                <td>${payment.payment_method || 'N/A'}</td>\n                                <td><span class=\"status-badge status-${statusClass}\">${payment.status || 'unknown'}</span></td>\n                                <td>${date}</td>\n                            </tr>`;
+                        });
+                        
+                        html += '</tbody></table>';
+                        contentEl.innerHTML = html;
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading payments:', error);
+                contentEl.innerHTML = '<div class=\"empty-state\"><p>Error loading payment records</p></div>';
+            } finally {
+                loadingEl.style.display = 'none';
+            }
+        }
+
+        // Switch tabs
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Load data for the selected tab
+            if (tabName === 'students') loadStudents();
+            else if (tabName === 'applications') loadApplications();
+            else if (tabName === 'contacts') loadContacts();
+            else if (tabName === 'newsletters') loadNewsletters();
+            else if (tabName === 'payments') loadPayments();
+        }
+        
+        // Update application status
+        async function updateStatus(id, status) {
+            try {
+                const response = await fetch(`/api/admin/applications/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                
+                if (response.ok) {
+                    alert('Application status updated successfully!');
+                    loadApplications();
+                    loadStats();
+                } else {
+                    alert('Failed to update status');
+                }
+            } catch (error) {
+                console.error('Error updating status:', error);
+                alert('Error updating status');
+            }
+        }
+        
+        // Export data to CSV
+        function exportData(type) {
+            let data, filename;
+            
+            if (type === 'students') {
+                data = studentsData;
+                filename = 'kellastech-students.csv';
+            } else if (type === 'applications') {
+                data = applicationsData;
+                filename = 'kellastech-applications.csv';
+            } else if (type === 'contacts') {
+                data = contactsData;
+                filename = 'kellastech-contacts.csv';
+            } else if (type === 'payments') {
+                data = paymentsData;
+                filename = 'kellastech-payments.csv';
+            } else {
+                data = newslettersData;
+                filename = 'kellastech-newsletters.csv';
+            }
+            
+            if (data.length === 0) {
+                alert('No data to export');
+                return;
+            }
+            
+            // Convert to CSV
+            const headers = Object.keys(data[0]);
+            let csv = headers.join(',') + '\n';
+            
+            data.forEach(row => {
+                csv += headers.map(header => {
+                    const value = row[header] || '';
+                    return `"${value.toString().replace(/"/g, '""')}"`;
+                }).join(',') + '\n';
+            });
+            
+            // Download
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check authentication
+            if (!checkAuth()) {
+                return;
+            }
+            
+            loadStats();
+            loadStudents();
+            updateAnalytics();
+        });
+        
+        // Refresh stats and analytics every 30 seconds
+        setInterval(() => {
+            loadStats();
+            updateAnalytics();
+        }, 30000);
+
+        // AI Chatbot Functions
+        let chatbotOpen = false;
+        const chatbotResponses = {
+            'hello': 'Hello! Welcome to the KELLASTECH Admin Dashboard. How can I help you today?',
+            'hi': 'Hi there! 👋 How can I assist you with the dashboard?',
+            'help': 'I can help you with:\n• Viewing student statistics\n• Managing applications\n• Checking contacts and submissions\n• Viewing newsletter subscribers\n• Understanding analytics\n\nWhat would you like to know more about?',
+            'students': 'The Students tab shows all registered students with their enrollment details, status, and last login. You can suspend or activate students from there.',
+            'applications': 'The Applications tab displays all programme applications. You can approve applications and view applicant details including education level and laptop availability.',
+            'contacts': 'The Contact Submissions tab shows all messages from the website contact form. You can view inquiries and mark them as contacted.',
+            'analytics': 'Our dashboard includes advanced analytics with charts showing:\n• Programme enrollment distribution\n• Application status breakdown\n• Student status overview\n• Monthly signup trends\n• Education level distribution\n• Device/laptop ownership statistics',
+            'export': 'You can export data to CSV format by clicking the "Export CSV" button in each section. This allows you to analyze data in Excel or other tools.',
+            'newsletters': 'The Newsletter Subscribers tab shows all users subscribed to your newsletter. You can track engagement and subscriber growth.',
+            'statistics': 'The statistics cards at the top show:\n• Total Students\n• Total Applications\n• Pending Applications\n• Contact Submissions\n\nThese update in real-time!',
+            'dashboard': 'This is the KELLASTECH Admin Dashboard - your central hub for managing all platform data including students, applications, contacts, and newsletters.',
+            'default': 'I\'m your AI guide for the admin dashboard. I can help you understand features, navigate sections, and answer questions about the system. Try asking me about "students", "applications", "contacts", "analytics", or "help"!'
+        };
+
+        function toggleChatbot() {
+            const widget = document.getElementById('chatbot-widget');
+            widget.classList.toggle('hidden');
+            chatbotOpen = !chatbotOpen;
+            
+            // Focus input when opening
+            if (chatbotOpen) {
+                setTimeout(() => {
+                    document.getElementById('chatbot-input').focus();
+                }, 200);
+            }
+        }
+
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbot-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatbotMessage(message, 'user');
+            input.value = '';
+            
+            // Simulate bot response with delay
+            setTimeout(() => {
+                const response = getChatbotResponse(message);
+                addChatbotMessage(response, 'bot');
+            }, 500);
+        }
+
+        function addChatbotMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatbot-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.textContent = text;
+            
+            messageDiv.appendChild(contentDiv);
+            messagesContainer.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function getChatbotResponse(userInput) {
+            const input = userInput.toLowerCase().trim();
+            
+            // Check for exact matches
+            for (const [key, response] of Object.entries(chatbotResponses)) {
+                if (input.includes(key)) {
+                    return response;
+                }
+            }
+            
+            // Default response
+            return chatbotResponses.default;
+        }
+
+        // Allow Enter key to send message
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('chatbot-input');
+            if (input) {
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        sendChatbotMessage();
+                    }
+                });
+            }
+        });
+
+        // Initial greeting
+        setTimeout(() => {
+            if (document.getElementById('chatbot-messages').children.length === 0) {
+                addChatbotMessage('Hi! 👋 I\'m your AI guide. I can help you navigate the dashboard. What would you like to know?', 'bot');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

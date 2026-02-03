@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - KELLASTECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --text: #2D3142;
+            --success: #06D6A0;
+            --gradient: linear-gradient(135deg, #004E89 0%, #1A659E 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Archivo', -apple-system, sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background-color: var(--light);
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: white;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .nav-login {
+            background: transparent;
+            color: white;
+        }
+        
+        .nav-login:hover {
+            background: white;
+            color: var(--secondary);
+        }
+        
+        .nav-signup {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .nav-signup:hover {
+            background: #FF5722;
+            border-color: #FF5722;
+        }
+        
+        /* Header */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 900;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .content-section h2 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .content-section h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .content-section p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        .content-section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .content-section li {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+        
+        .highlight {
+            background: #FFF3E0;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+        
+        .highlight strong {
+            color: var(--primary);
+        }
+        
+        .last-updated {
+            text-align: center;
+            color: #999;
+            font-size: 0.95rem;
+            margin: 3rem 0;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 8px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #999;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content-section h2 {
+                font-size: 1.3rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">KELLASTECH</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="programmes.html">Programmes</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li class="nav-buttons">
+                    <a href="login.html" class="nav-btn nav-login">Login</a>
+                    <a href="signup.html" class="nav-btn nav-signup">Sign Up</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Header -->
+    <header>
+        <h1>Terms & Conditions</h1>
+        <p>Please read these terms carefully before using our services</p>
+    </header>
+    
+    <div class="container">
+        <!-- Section 1: Acceptance of Terms -->
+        <div class="content-section">
+            <h2>1. Acceptance of Terms</h2>
+            <p>By accessing and using the KELLASTECH website and services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.</p>
+            <p>KELLASTECH reserves the right to make changes to these terms and conditions at any time. Your continued use of the website following the posting of revised Terms means that you accept and agree to the changes.</p>
+        </div>
+        
+        <!-- Section 2: Use License -->
+        <div class="content-section">
+            <h2>2. Use License</h2>
+            <p>Permission is granted to temporarily download one copy of the materials (information or software) on KELLASTECH's website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:</p>
+            <ul>
+                <li>Modify or copy the materials</li>
+                <li>Use the materials for any commercial purpose or for any public display</li>
+                <li>Attempt to decompile or reverse engineer any software contained on KELLASTECH's website</li>
+                <li>Remove any copyright or other proprietary notations from the materials</li>
+                <li>Transfer the materials to another person or "mirror" the materials on any other server</li>
+                <li>Violate any applicable laws or regulations related to access to or use of KELLASTECH's website</li>
+            </ul>
+        </div>
+        
+        <!-- Section 3: Disclaimer -->
+        <div class="content-section">
+            <h2>3. Disclaimer of Warranties</h2>
+            <p>The materials on KELLASTECH's website are provided on an 'as is' basis. KELLASTECH makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
+            <div class="highlight">
+                <strong>Important:</strong> KELLASTECH does not warrant that the functions contained in the materials will be uninterrupted or error-free, that defects will be corrected, or that this website or the server that makes it available are free of viruses or other harmful components.
+            </div>
+        </div>
+        
+        <!-- Section 4: Limitations of Liability -->
+        <div class="content-section">
+            <h2>4. Limitations of Liability</h2>
+            <p>In no event shall KELLASTECH or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on KELLASTECH's website, even if KELLASTECH or an authorized representative has been notified orally or in writing of the possibility of such damage.</p>
+        </div>
+        
+        <!-- Section 5: Accuracy of Materials -->
+        <div class="content-section">
+            <h2>5. Accuracy of Materials</h2>
+            <p>The materials appearing on KELLASTECH's website could include technical, typographical, or photographic errors. KELLASTECH does not warrant that any of the materials on this website are accurate, complete, or current. KELLASTECH may make changes to the materials contained on this website at any time without notice.</p>
+        </div>
+        
+        <!-- Section 6: Student Code of Conduct -->
+        <div class="content-section">
+            <h2>6. Student Code of Conduct</h2>
+            <p>All students enrolled in KELLASTECH programmes agree to:</p>
+            <ul>
+                <li>Attend classes regularly and on time</li>
+                <li>Treat instructors and peers with respect</li>
+                <li>Follow all course guidelines and academic integrity policies</li>
+                <li>Not engage in plagiarism, cheating, or academic dishonesty</li>
+                <li>Maintain confidentiality of course materials and discussions</li>
+                <li>Refrain from harassment, discrimination, or inappropriate conduct</li>
+                <li>Use technology and online platforms responsibly</li>
+            </ul>
+            <p>Violations of the Code of Conduct may result in suspension or expulsion from the programme without refund.</p>
+        </div>
+        
+        <!-- Section 7: Intellectual Property Rights -->
+        <div class="content-section">
+            <h2>7. Intellectual Property Rights</h2>
+            <p>All content on the KELLASTECH website, including course materials, videos, presentations, and other educational content, is the intellectual property of KELLASTECH or its content suppliers and is protected by international copyright laws.</p>
+            <p>Students may use course materials for personal educational purposes only. Reproduction, distribution, or commercial use of any materials is strictly prohibited without written permission from KELLASTECH.</p>
+        </div>
+        
+        <!-- Section 8: Payment and Refund Policy -->
+        <div class="content-section">
+            <h2>8. Payment and Refund Policy</h2>
+            <h3>Payment Terms</h3>
+            <p>Payment for programmes must be made in full or according to the agreed payment plan before or on the first day of the course. KELLASTECH accepts various payment methods including bank transfers, mobile money, and credit/debit cards.</p>
+            
+            <h3>Refund Policy</h3>
+            <p>The following refund policy applies:</p>
+            <ul>
+                <li><strong>Full Refund:</strong> Within 7 days of registration if you have not attended any classes</li>
+                <li><strong>Partial Refund:</strong> 50% refund if withdrawal is made within the first 2 weeks of the course</li>
+                <li><strong>No Refund:</strong> After the first 2 weeks of the course</li>
+            </ul>
+            <p>Refund requests must be submitted in writing to kellastechnlonogy@gmail.com with appropriate documentation.</p>
+        </div>
+        
+        <!-- Section 9: Student Privacy and Data Protection -->
+        <div class="content-section">
+            <h2>9. Student Privacy and Data Protection</h2>
+            <p>KELLASTECH collects student data for educational and administrative purposes only. All personal information is protected in accordance with applicable data protection regulations.</p>
+            <p>We will not share your personal information with third parties without your consent, except as required by law. Please refer to our Privacy Policy for detailed information on how we collect, use, and protect your data.</p>
+        </div>
+        
+        <!-- Section 10: Limitation on Course Content -->
+        <div class="content-section">
+            <h2>10. Limitation on Course Content</h2>
+            <p>While KELLASTECH strives to provide accurate and up-to-date course content, we do not guarantee that:</p>
+            <ul>
+                <li>Course materials represent all industry standards or best practices</li>
+                <li>Skills learned will guarantee employment or specific salary levels</li>
+                <li>All information will remain current throughout the course duration</li>
+                <li>Third-party tools and platforms used in courses will remain available</li>
+            </ul>
+        </div>
+        
+        <!-- Section 11: Modifications to Terms -->
+        <div class="content-section">
+            <h2>11. Modifications to Terms</h2>
+            <p>KELLASTECH may revise these terms of use for this website at any time without notice. By using this website, you are agreeing to be bound by the then current version of these terms of use.</p>
+        </div>
+        
+        <!-- Section 12: Governing Law -->
+        <div class="content-section">
+            <h2>12. Governing Law</h2>
+            <p>The materials appearing on KELLASTECH's website are governed by and construed in accordance with the laws of Ghana, and you irrevocably submit to the exclusive jurisdiction of the courts in Accra, Ghana.</p>
+        </div>
+        
+        <!-- Section 13: Contact Information -->
+        <div class="content-section">
+            <h2>13. Contact Information</h2>
+            <p>If you have any questions about these Terms & Conditions, please contact us at:</p>
+            <p>
+                <strong>Email:</strong> kellastechnlonogy@gmail.com<br>
+                <strong>Phone:</strong> +233 123 456 789<br>
+                <strong>Address:</strong> Osu, Accra, Ghana
+            </p>
+        </div>
+        
+        <!-- Last Updated -->
+        <div class="last-updated">
+            <p><strong>Last Updated:</strong> February 3, 2026</p>
+            <p>These Terms & Conditions are effective as of the date stated above.</p>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background: var(--gradient); color: white;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 3rem 1rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                <div><div style="margin-bottom: 1.5rem;"><h4 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem;">KELLASTECH</h4><span style="color: var(--primary); font-weight: 700;">Ghana's Tech Skills Initiative</span></div><p style="color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; line-height: 1.8;">Ghana's premier digital skills initiative committed to capacity building and workforce readiness in technology. Building the next generation of tech professionals.</p><div style="display: flex; gap: 1rem;"><a href="https://twitter.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-weight: bold; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">𝕏</a><a href="https://linkedin.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-weight: bold; font-size: 0.8rem; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">in</a><a href="https://youtube.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">▶</a><a href="https://t.me" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">💬</a></div></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Quick Links</h4><ul style="list-style: none;"><li style="margin-bottom: 0.75rem;"><a href="index.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Home</a></li><li style="margin-bottom: 0.75rem;"><a href="about.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">About Us</a></li><li style="margin-bottom: 0.75rem;"><a href="programmes.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Programmes</a></li><li style="margin-bottom: 0.75rem;"><a href="contact.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Contact</a></li></ul></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Support</h4><ul style="list-style: none;"><li style="margin-bottom: 0.75rem;"><a href="faq.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">FAQ</a></li><li style="margin-bottom: 0.75rem;"><a href="terms.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Terms & Conditions</a></li><li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Student Login</a></li></ul></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Contact Us</h4><ul style="list-style: none;"><li style="margin-bottom: 1rem; display: flex; gap: 0.75rem;"><div style="width: 40px; height: 40px; background: rgba(255, 107, 53, 0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--primary);">📱</div><div><div style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Phone / WhatsApp</div><div style="font-weight: 500;">0201926457 / 0547983235</div></div></li><li style="display: flex; gap: 0.75rem;"><div style="width: 40px; height: 40px; background: rgba(247, 184, 1, 0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent);">✉️</div><div><div style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Email</div><a href="mailto:kellastechnology@gmail.com" style="font-weight: 500; color: white; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='white'">kellastechnology@gmail.com</a></div></li></ul></div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+                <div style="display: flex; flex-direction: column; gap: 1rem; text-align: center;">
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">© 2026 KELLASTECH. All rights reserved.</p>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Made with <span style="color: var(--primary);">♥</span> in Ghana 🇬🇭</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

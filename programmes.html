@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmes - KELLASTECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --text: #2D3142;
+            --success: #06D6A0;
+            --gradient: linear-gradient(135deg, #004E89 0%, #1A659E 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Archivo', -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: white;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .nav-login {
+            background: transparent;
+            color: white;
+        }
+        
+        .nav-login:hover {
+            background: white;
+            color: var(--secondary);
+        }
+        
+        .nav-signup {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .nav-signup:hover {
+            background: #FF5722;
+            border-color: #FF5722;
+        }
+        
+        /* Header */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            margin-top: 2rem;
+            font-weight: 900;
+        }
+        
+        .programmes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .programme-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .programme-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .programme-header {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .programme-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .programme-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        
+        .programme-body {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .programme-body p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .programme-details {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            color: #666;
+        }
+        
+        .detail-label {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .curriculum {
+            margin: 1.5rem 0;
+        }
+        
+        .curriculum h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .curriculum ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .curriculum li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            color: #666;
+            position: relative;
+        }
+        
+        .curriculum li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .programme-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 0.9rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #FF5722;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .filter-section {
+            margin: 2rem 0;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #999;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .programmes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">KELLASTECH</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="programmes.html">Programmes</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li class="nav-buttons">
+                    <a href="login.html" class="nav-btn nav-login">Login</a>
+                    <a href="signup.html" class="nav-btn nav-signup">Sign Up</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Header -->
+    <header>
+        <h1>Our Programmes</h1>
+        <p>Master in-demand tech skills with our industry-leading courses</p>
+    </header>
+    
+    <div class="container">
+        <div style="text-align: center; margin: 3rem 0;">
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem;">Explore our comprehensive range of technology programmes designed for every skill level</p>
+        </div>
+        
+        <!-- Programmes Grid -->
+        <div class="programmes-grid">
+            <!-- Python Programming -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>🐍 Python Programming</h3>
+                    <span class="programme-badge">8 Weeks</span>
+                </div>
+                <div class="programme-body">
+                    <p>Master Python from basics to advanced concepts. Learn object-oriented programming, file handling, and API development.</p>
+                    
+                    <div class="programme-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Duration:</span>
+                            <span>8 Weeks</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Level:</span>
+                            <span>Beginner to Intermediate</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Schedule:</span>
+                            <span>3x per week</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Cost:</span>
+                            <span>GHS 500</span>
+                        </div>
+                    </div>
+                    
+                    <div class="curriculum">
+                        <h4>What You'll Learn:</h4>
+                        <ul>
+                            <li>Python Fundamentals & Syntax</li>
+                            <li>Object-Oriented Programming</li>
+                            <li>Working with Libraries & APIs</li>
+                            <li>Data Structures & Algorithms</li>
+                            <li>Real-World Projects</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="programme-actions">
+                        <a href="signup.html" class="btn btn-primary">Enroll Now</a>
+                        <a href="contact.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Data Analytics -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>📊 Data Analytics</h3>
+                    <span class="programme-badge">10 Weeks</span>
+                </div>
+                <div class="programme-body">
+                    <p>Learn to turn raw data into actionable insights. Master Excel, SQL, and Python for data analysis and visualization.</p>
+                    
+                    <div class="programme-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Duration:</span>
+                            <span>10 Weeks</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Level:</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Schedule:</span>
+                            <span>3x per week</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Cost:</span>
+                            <span>GHS 600</span>
+                        </div>
+                    </div>
+                    
+                    <div class="curriculum">
+                        <h4>What You'll Learn:</h4>
+                        <ul>
+                            <li>Advanced Excel Techniques</li>
+                            <li>SQL Database Queries</li>
+                            <li>Data Visualization</li>
+                            <li>Statistical Analysis</li>
+                            <li>Real Data Projects</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="programme-actions">
+                        <a href="signup.html" class="btn btn-primary">Enroll Now</a>
+                        <a href="contact.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Web Development -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>🌐 Web Development</h3>
+                    <span class="programme-badge">12 Weeks</span>
+                </div>
+                <div class="programme-body">
+                    <p>Build responsive, modern websites from scratch. Learn HTML, CSS, JavaScript, and popular frameworks.</p>
+                    
+                    <div class="programme-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Duration:</span>
+                            <span>12 Weeks</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Level:</span>
+                            <span>Beginner to Advanced</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Schedule:</span>
+                            <span>4x per week</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Cost:</span>
+                            <span>GHS 700</span>
+                        </div>
+                    </div>
+                    
+                    <div class="curriculum">
+                        <h4>What You'll Learn:</h4>
+                        <ul>
+                            <li>HTML & CSS Fundamentals</li>
+                            <li>JavaScript Programming</li>
+                            <li>Responsive Design</li>
+                            <li>React or Vue Framework</li>
+                            <li>Full-Stack Project</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="programme-actions">
+                        <a href="signup.html" class="btn btn-primary">Enroll Now</a>
+                        <a href="contact.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Machine Learning -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>🤖 Machine Learning</h3>
+                    <span class="programme-badge">12 Weeks</span>
+                </div>
+                <div class="programme-body">
+                    <p>Dive into AI and machine learning. Build predictive models and understand deep learning concepts.</p>
+                    
+                    <div class="programme-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Duration:</span>
+                            <span>12 Weeks</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Level:</span>
+                            <span>Advanced</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Schedule:</span>
+                            <span>3x per week</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Cost:</span>
+                            <span>GHS 800</span>
+                        </div>
+                    </div>
+                    
+                    <div class="curriculum">
+                        <h4>What You'll Learn:</h4>
+                        <ul>
+                            <li>ML Fundamentals</li>
+                            <li>Supervised Learning</li>
+                            <li>Unsupervised Learning</li>
+                            <li>Deep Learning Basics</li>
+                            <li>Real-World AI Projects</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="programme-actions">
+                        <a href="signup.html" class="btn btn-primary">Enroll Now</a>
+                        <a href="contact.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Development -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>📱 Mobile Development</h3>
+                    <span class="programme-badge">10 Weeks</span>
+                </div>
+                <div class="programme-body">
+                    <p>Create mobile apps for iOS and Android. Learn React Native and modern mobile development practices.</p>
+                    
+                    <div class="programme-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Duration:</span>
+                            <span>10 Weeks</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Level:</span>
+                            <span>Intermediate to Advanced</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Schedule:</span>
+                            <span>3x per week</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Cost:</span>
+                            <span>GHS 650</span>
+                        </div>
+                    </div>
+                    
+                    <div class="curriculum">
+                        <h4>What You'll Learn:</h4>
+                        <ul>
+                            <li>React Native Framework</li>
+                            <li>Mobile UI/UX Design</li>
+                            <li>API Integration</li>
+                            <li>App Publishing</li>
+                            <li>Live App Projects</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="programme-actions">
+                        <a href="signup.html" class="btn btn-primary">Enroll Now</a>
+                        <a href="contact.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cloud & DevOps -->
+            <div class="programme-card">
+                <div class="programme-header">
+                    <h3>☁️ Cloud & DevOps</h3>
+                    <span class="programme-badge">10 Weeks</span>
+                </div>
+                <div class="programme-body">
+                    <p>Master cloud platforms and DevOps practices. Deploy and manage applications on AWS and other cloud services.</p>
+                    
+                    <div class="programme-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Duration:</span>
+                            <span>10 Weeks</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Level:</span>
+                            <span>Advanced</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Schedule:</span>
+                            <span>3x per week</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Cost:</span>
+                            <span>GHS 750</span>
+                        </div>
+                    </div>
+                    
+                    <div class="curriculum">
+                        <h4>What You'll Learn:</h4>
+                        <ul>
+                            <li>AWS Cloud Services</li>
+                            <li>Docker Containerization</li>
+                            <li>Kubernetes Orchestration</li>
+                            <li>CI/CD Pipelines</li>
+                            <li>Infrastructure Automation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="programme-actions">
+                        <a href="signup.html" class="btn btn-primary">Enroll Now</a>
+                        <a href="contact.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CTA Section -->
+        <section style="text-align: center; background: var(--light); padding: 3rem; border-radius: 12px; margin: 4rem 0;">
+            <h2 style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;">Ready to Start Learning?</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #666;">Choose your programme and begin your transformation today</p>
+            <a href="signup.html" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Enroll Now</a>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background: var(--gradient); color: white;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 3rem 1rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                <div><div style="margin-bottom: 1.5rem;"><h4 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem;">KELLASTECH</h4><span style="color: var(--primary); font-weight: 700;">Ghana's Tech Skills Initiative</span></div><p style="color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; line-height: 1.8;">Ghana's premier digital skills initiative committed to capacity building and workforce readiness in technology. Building the next generation of tech professionals.</p><div style="display: flex; gap: 1rem;"><a href="https://twitter.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-weight: bold; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">𝕏</a><a href="https://linkedin.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-weight: bold; font-size: 0.8rem; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">in</a><a href="https://youtube.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">▶</a><a href="https://t.me" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">💬</a></div></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Quick Links</h4><ul style="list-style: none;"><li style="margin-bottom: 0.75rem;"><a href="index.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Home</a></li><li style="margin-bottom: 0.75rem;"><a href="about.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">About Us</a></li><li style="margin-bottom: 0.75rem;"><a href="programmes.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Programmes</a></li><li style="margin-bottom: 0.75rem;"><a href="contact.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Contact</a></li></ul></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Support</h4><ul style="list-style: none;"><li style="margin-bottom: 0.75rem;"><a href="faq.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">FAQ</a></li><li style="margin-bottom: 0.75rem;"><a href="terms.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Terms & Conditions</a></li><li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Student Login</a></li></ul></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Contact Us</h4><ul style="list-style: none;"><li style="margin-bottom: 1rem; display: flex; gap: 0.75rem;"><div style="width: 40px; height: 40px; background: rgba(255, 107, 53, 0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--primary);">📱</div><div><div style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Phone / WhatsApp</div><div style="font-weight: 500;">0201926457 / 0547983235</div></div></li><li style="display: flex; gap: 0.75rem;"><div style="width: 40px; height: 40px; background: rgba(247, 184, 1, 0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent);">✉️</div><div><div style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Email</div><a href="mailto:kellastechnology@gmail.com" style="font-weight: 500; color: white; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='white'">kellastechnology@gmail.com</a></div></li></ul></div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+                <div style="display: flex; flex-direction: column; gap: 1rem; text-align: center;">
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">© 2026 KELLASTECH. All rights reserved.</p>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Made with <span style="color: var(--primary);">♥</span> in Ghana 🇬🇭</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

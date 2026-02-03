@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - KELLASTECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --text: #2D3142;
+            --success: #06D6A0;
+            --gradient: linear-gradient(135deg, #004E89 0%, #1A659E 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Archivo', -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: white;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .nav-login {
+            background: transparent;
+            color: white;
+        }
+        
+        .nav-login:hover {
+            background: white;
+            color: var(--secondary);
+        }
+        
+        .nav-signup {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .nav-signup:hover {
+            background: #FF5722;
+            border-color: #FF5722;
+        }
+        
+        /* Header */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .section {
+            margin: 4rem 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-weight: 900;
+        }
+        
+        .content-block {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            line-height: 1.8;
+        }
+        
+        .content-block h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .content-block p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .value-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .value-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .team-member-img {
+            background: var(--gradient);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .team-member-info {
+            padding: 2rem;
+        }
+        
+        .team-member h3 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-member p {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .team-member .bio {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        a.btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+        
+        a.btn:hover {
+            background: #FF5722;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #999;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">KELLASTECH</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="programmes.html">Programmes</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li class="nav-buttons">
+                    <a href="login.html" class="nav-btn nav-login">Login</a>
+                    <a href="signup.html" class="nav-btn nav-signup">Sign Up</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Header -->
+    <header>
+        <h1>About KELLASTECH</h1>
+        <p>Building the future of tech education in Ghana</p>
+    </header>
+    
+    <div class="container">
+        <!-- Mission & Vision -->
+        <section class="section">
+            <h2 class="section-title">Our Mission & Vision</h2>
+            <div class="content-block">
+                <h3>Our Mission</h3>
+                <p>To empower Ghanaian youth with world-class technology skills through practical, industry-relevant training and mentorship that opens doors to global opportunities and career success.</p>
+            </div>
+            
+            <div class="content-block">
+                <h3>Our Vision</h3>
+                <p>To create a thriving ecosystem of tech professionals in Ghana who are equipped with cutting-edge skills, confidence, and opportunities to lead innovation and drive digital transformation across the continent.</p>
+            </div>
+        </section>
+        
+        <!-- Core Values -->
+        <section class="section">
+            <h2 class="section-title">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <h3>🎯 Excellence</h3>
+                    <p>We are committed to delivering the highest quality education and training in technology.</p>
+                </div>
+                
+                <div class="value-card">
+                    <h3>🤝 Community</h3>
+                    <p>We believe in the power of collaboration and building a supportive learning community.</p>
+                </div>
+                
+                <div class="value-card">
+                    <h3>💡 Innovation</h3>
+                    <p>We continuously evolve our curriculum to reflect the latest industry trends and technologies.</p>
+                </div>
+                
+                <div class="value-card">
+                    <h3>🌱 Growth</h3>
+                    <p>We are dedicated to the personal and professional growth of every student we serve.</p>
+                </div>
+                
+                <div class="value-card">
+                    <h3>🌍 Impact</h3>
+                    <p>We aim to create positive social and economic impact through tech education.</p>
+                </div>
+                
+                <div class="value-card">
+                    <h3>✨ Integrity</h3>
+                    <p>We operate with transparency, honesty, and ethical principles in everything we do.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Our Story -->
+        <section class="section">
+            <h2 class="section-title">Our Story</h2>
+            <div class="content-block">
+                <p>KELLASTECH was founded with a simple yet powerful vision: to bridge the technology skills gap in Ghana. We recognized that while there is tremendous talent and drive among young Ghanaians, there is often a lack of access to quality, practical technology education that can lead to real career opportunities.</p>
+                
+                <p>Since our inception, we have been committed to providing comprehensive training in areas like Artificial Intelligence, Data Analytics, Python Programming, and Web Development. Our unique approach combines theoretical knowledge with hands-on projects, mentorship from industry experts, and career support services.</p>
+                
+                <p>Today, thousands of students have graduated from KELLASTECH programmes and gone on to secure positions in top tech companies, launch their own ventures, and become leaders in the digital economy. We are proud of their success and remain committed to scaling our impact across Ghana and beyond.</p>
+            </div>
+        </section>
+        
+        <!-- Leadership Team -->
+        <section class="section">
+            <h2 class="section-title">Our Leadership Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-member-img">👨‍💼</div>
+                    <div class="team-member-info">
+                        <h3>John Mensah</h3>
+                        <p>Founder & CEO</p>
+                        <p class="bio">Experienced tech entrepreneur with 15+ years in software development and education.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-member-img">👩‍💼</div>
+                    <div class="team-member-info">
+                        <h3>Ama Osei</h3>
+                        <p>Head of Programmes</p>
+                        <p class="bio">Curriculum designer and Data Science expert with experience from leading tech firms.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="team-member-img">👨‍🏫</div>
+                    <div class="team-member-info">
+                        <h3>Kwame Boateng</h3>
+                        <p>Lead Instructor</p>
+                        <p class="bio">Web Development specialist and mentor to hundreds of aspiring developers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="section" style="text-align: center; background: var(--light); padding: 3rem; border-radius: 12px;">
+            <h2 class="section-title" style="margin-bottom: 1rem;">Join Our Community Today</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #666;">Start your journey towards a rewarding tech career</p>
+            <a href="signup.html" class="btn">Sign Up Now</a>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background: var(--gradient); color: white;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 3rem 1rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                <div><div style="margin-bottom: 1.5rem;"><h4 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem;">KELLASTECH</h4><span style="color: var(--primary); font-weight: 700;">Ghana's Tech Skills Initiative</span></div><p style="color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; line-height: 1.8;">Ghana's premier digital skills initiative committed to capacity building and workforce readiness in technology. Building the next generation of tech professionals.</p><div style="display: flex; gap: 1rem;"><a href="https://twitter.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-weight: bold; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">𝕏</a><a href="https://linkedin.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-weight: bold; font-size: 0.8rem; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">in</a><a href="https://youtube.com" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">▶</a><a href="https://t.me" target="_blank" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">💬</a></div></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Quick Links</h4><ul style="list-style: none;"><li style="margin-bottom: 0.75rem;"><a href="index.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Home</a></li><li style="margin-bottom: 0.75rem;"><a href="about.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">About Us</a></li><li style="margin-bottom: 0.75rem;"><a href="programmes.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Programmes</a></li><li style="margin-bottom: 0.75rem;"><a href="contact.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Contact</a></li></ul></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Support</h4><ul style="list-style: none;"><li style="margin-bottom: 0.75rem;"><a href="faq.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">FAQ</a></li><li style="margin-bottom: 0.75rem;"><a href="terms.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Terms & Conditions</a></li><li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Student Login</a></li></ul></div>
+                <div><h4 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem;">Contact Us</h4><ul style="list-style: none;"><li style="margin-bottom: 1rem; display: flex; gap: 0.75rem;"><div style="width: 40px; height: 40px; background: rgba(255, 107, 53, 0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--primary);">📱</div><div><div style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Phone / WhatsApp</div><div style="font-weight: 500;">0201926457 / 0547983235</div></div></li><li style="display: flex; gap: 0.75rem;"><div style="width: 40px; height: 40px; background: rgba(247, 184, 1, 0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent);">✉️</div><div><div style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Email</div><a href="mailto:kellastechnology@gmail.com" style="font-weight: 500; color: white; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='white'">kellastechnology@gmail.com</a></div></li></ul></div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+                <div style="display: flex; flex-direction: column; gap: 1rem; text-align: center;">
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">© 2026 KELLASTECH. All rights reserved.</p>
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.875rem;">Made with <span style="color: var(--primary);">♥</span> in Ghana 🇬🇭</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
